@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cầm Lái AI | Hiếu × TheSoftwolf — Kho Công Cụ & Lộ Trình Thực Chiến</title>
+  <meta name="description" content="Kho công cụ thực chiến Cầm Lái AI | Hiếu (Powered by TheSoftwolf): Sơ đồ kiến trúc 3 tầng, Prompt Tư duy Nguyên bản Hybrid v6 & Lộ trình ứng dụng AI cho Doanh nghiệp." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'Monaco', 'monospace'],
+          },
+          colors: {
+            sw: {
+              bg: '#090D16',
+              card: '#111827',
+              surface: '#162032',
+              border: '#1E293B',
+              blue: '#2563EB',
+              cyan: '#38BDF8',
+              amber: '#F59E0B',
+              emerald: '#10B981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090D16] dark:text-[#F8FAFC] font-sans antialiased selection:bg-[#2563EB] selection:text-white transition-colors duration-200 min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- =========================================================
+       STICKY HEADER: WOLF + CIRCUIT LOGO, TIKTOK CTA & THEME TOGGLE
+       ========================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-[#090D16]/90 border-b border-slate-200 dark:border-[#1E293B] transition-colors duration-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
+
+      <!-- Left: Geometric Wolf + Circuit Logo & Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] via-[#38BDF8] to-[#F59E0B] p-[1.5px] shadow-md shadow-blue-600/20 shrink-0">
+          <div class="w-full h-full bg-[#090D16] rounded-[10.5px] flex items-center justify-center">
+            <!-- Custom Geometric Wolf + Circuit SVG Icon -->
+            <svg class="w-6 h-6 text-[#38BDF8] group-hover:scale-105 transition-transform duration-200" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cầm Lái AI by TheSoftwolf Logo">
+              <path d="M5.5 4.5L11.5 11.8L16 9.2L20.5 11.8L26.5 4.5L24.8 18.8L16 27.5L7.2 18.8L5.5 4.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M11.5 11.8L16 17.5L20.5 11.8" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 17.5V27.5" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="12.2" cy="16.2" r="1.4" fill="#38BDF8"/>
+              <circle cx="19.8" cy="16.2" r="1.4" fill="#38BDF8"/>
+              <circle cx="16" cy="9.2" r="1.2" fill="#F59E0B"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="leading-tight truncate">
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <span class="font-black text-sm sm:text-lg tracking-tight text-slate-900 dark:text-[#F8FAFC]">CẦM LÁI AI</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-[#162032] dark:text-[#38BDF8] dark:border-[#1E293B]">
+              by TheSoftwolf
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate mt-0.5">
+            Hiếu • 10 năm Kỹ thuật &amp; Giải pháp Thực chiến cùng Doanh nghiệp
+          </p>
+        </div>
+      </a>
+
+      <!-- Right: TikTok Channel CTA + Light/Dark Theme Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://www.tiktok.com/@cng150296"
+          data-tiktok-link="true"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white dark:bg-[#162032] dark:hover:bg-slate-800 dark:text-[#F8FAFC] border border-slate-800 dark:border-[#38BDF8]/40 shadow-sm transition-all"
+        >
+          <!-- Clean TikTok Note Icon -->
+          <svg class="w-3.5 h-3.5 text-[#38BDF8] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+          </svg>
+          <span class="hidden sm:inline">Kênh TikTok Cầm Lái AI</span>
+          <span class="sm:hidden">Kênh TikTok</span>
+        </a>
+
+        <!-- Sáng / Tối (Light / Dark Mode) Toggle Button -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Chuyển đổi chế độ Sáng / Tối"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-[#1E293B] bg-slate-100 hover:bg-slate-200 dark:bg-[#111827] dark:hover:bg-[#162032] text-slate-700 dark:text-slate-200 transition-colors"
+        >
+          <!-- Sun Icon (visible in Dark mode) -->
+          <svg class="w-4 h-4 text-[#F59E0B] hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m15.02 6.36l-.7-.7M6.34 6.34l-.7-.7m12.72 0l-.7.7M6.34 17.66l-.7.7M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <!-- Moon Icon (visible in Light mode) -->
+          <svg class="w-4 h-4 text-[#2563EB] block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <span id="themeToggleText" class="hidden md:inline">Sáng / Tối</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT AREA
+       ========================================================= -->
+  <main id="top" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
+
+    <!-- =======================================================
+         EXECUTIVE HERO BANNER (THESOFTWOLF × CẦM LÁI AI)
+         ======================================================= -->
+    <section class="relative rounded-2xl p-5 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
+      <!-- Ambient Tech Accents (Electric Blue & Signature Gold) -->
+      <div class="pointer-events-none absolute -top-24 -right-20 w-72 h-72 rounded-full bg-[#2563EB]/15 dark:bg-[#38BDF8]/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 rounded-full bg-[#F59E0B]/10 dark:bg-[#F59E0B]/10 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-3 max-w-3xl">
+          <div class="inline-flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900 dark:bg-[#F59E0B]/15 dark:text-[#F59E0B] border border-amber-300/70 dark:border-[#F59E0B]/40">
+              Cầm Lái AI | Hiếu
+            </span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+              Powered by <a href="https://thesoftwolf.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#2563EB] dark:text-[#38BDF8] hover:underline">TheSoftwolf</a>
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-[#F8FAFC] leading-tight">
+            Nhận Định Đúng Điểm Nghẽn &amp; <span class="text-[#2563EB] dark:text-[#38BDF8]">Ra Quyết Định Thực Chiến</span> Thời AI
+          </h1>
+
+          <p class="text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Không chạy đua sưu tầm hàng trăm công cụ gây nhiễu. Kho tài liệu thực chiến giúp Chủ doanh nghiệp SME, Cấp quản lý và Người làm chuyên môn nhổ đúng <strong class="text-slate-900 dark:text-white font-semibold">&ldquo;cái gai cần nhổ&rdquo;</strong>, tối ưu chi phí token và làm chủ lộ trình từ AI cơ bản đến AI Agent.
+          </p>
+        </div>
+
+        <!-- Compact Signature Proof Metric Pill -->
+        <div class="shrink-0 rounded-xl p-4 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] md:w-56 space-y-1.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#F59E0B]">Triết lý Cầm Lái</div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+            10 Năm Kỹ Thuật &amp; Giải Pháp B2B
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Con người giữ quyền nhận định &amp; đặc tả (Spec); AI gánh phần thực thi lặp lại.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SEQUENTIAL EPISODE NAVIGATION BAR (TẬP 01 -> TẬP 02 -> TẬP 03)
+         ======================================================= -->
+    <nav id="episode-nav" aria-label="Điều hướng chuỗi tập Cầm Lái AI" class="rounded-2xl p-2 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+
+        <!-- TAB 1: TẬP 01 (Sequential First) -->
+        <button
+          type="button"
+          id="nav-tap-1"
+          onclick="activateEpisodeTab('tap-1', false)"
+          aria-selected="false"
+          class="ep-tab-btn group w-full text-left p-3 sm:p-3.5 rounded-xl transition-all duration-200 border flex sm:flex-col justify-between items-center sm:items-start gap-2"
+        >
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="font-mono text-xs font-extrabold uppercase tracking-wider ep-kicker">Tập 01</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-800/70 shrink-0">
+              Đã lên sóng
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold leading-snug w-full ep-title">
+            Tập 01 • 3 Cái Khó &amp; Gốc Rễ
+          </div>
+        </button>
+
+        <!-- TAB 2: TẬP 02 (Sequential Second — DEFAULT ACTIVE GIFT) -->
+        <button
+          type="button"
+          id="nav-tap-2"
+          onclick="activateEpisodeTab('tap-2', false)"
+          aria-selected="true"
+          class="ep-tab-btn group w-full text-left p-3 sm:p-3.5 rounded-xl transition-all duration-200 border flex sm:flex-col justify-between items-center sm:items-start gap-2"
+        >
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="font-mono text-xs font-extrabold uppercase tracking-wider ep-kicker">Tập 02</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#F59E0B] text-slate-950 shadow-sm shrink-0">
+              <span>🎁</span> Quà tặng • Hot
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold leading-snug w-full ep-title">
+            Tập 02 • Sơ Đồ &amp; Prompt
+          </div>
+        </button>
+
+        <!-- TAB 3: TẬP 03 (Sequential Third) -->
+        <button
+          type="button"
+          id="nav-tap-3"
+          onclick="activateEpisodeTab('tap-3', false)"
+          aria-selected="false"
+          class="ep-tab-btn group w-full text-left p-3 sm:p-3.5 rounded-xl transition-all duration-200 border flex sm:flex-col justify-between items-center sm:items-start gap-2"
+        >
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="font-mono text-xs font-extrabold uppercase tracking-wider ep-kicker">Tập 03</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-300 dark:border-slate-700 shrink-0">
+              Sắp lên sóng
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold leading-snug w-full ep-title">
+            Tập 03 • Trị AI Hay Bịp
+          </div>
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- =======================================================
+         PANEL 1 — TẬP 01: TẠI SAO DÙNG AI MÃI CHƯA RA KẾT QUẢ?
+         ======================================================= -->
+    <section id="panel-tap-1" class="hidden space-y-6" aria-labelledby="nav-tap-1">
+
+      <!-- Episode 01 Header Card -->
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-6">
+        <div class="space-y-2 border-b border-slate-200 dark:border-[#1E293B] pb-5">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#2563EB] dark:text-[#38BDF8]">
+            <span>TẬP 01 • NỀN TẢNG MỞ KÊNH</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC]">
+            Tại Sao Dùng AI Mãi Chưa Ra Kết Quả?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Ba cái khó thực tế khi áp dụng AI vào công việc &amp; đời sống — Tuyên ngôn <strong class="text-slate-900 dark:text-white">&ldquo;Nhận định &amp; Ra quyết định&rdquo;</strong>.
+          </p>
+        </div>
+
+        <!-- 3 Cards for "3 Cái Khó Đời Thường" -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            3 Điểm Nghẽn Khiến Số Đông Dậm Chân Tại Chỗ
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+            <!-- Card #1 -->
+            <div class="rounded-xl p-5 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-md font-mono text-xs font-bold bg-blue-100 text-blue-800 dark:bg-[#2563EB]/20 dark:text-[#38BDF8]">
+                  CÁI KHÓ #1
+                </span>
+                <h4 class="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
+                  Nghịch lý quá tải thông tin
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Lưu hàng chục công cụ, trăm câu lệnh mẫu về máy nhưng bị bủa vây bởi lựa chọn, thử mỗi thứ một chút rồi quên mất mục đích gốc cần giải quyết là gì.
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/80 dark:border-slate-700/60 text-[11px] font-semibold text-[#2563EB] dark:text-[#38BDF8]">
+                &rarr; Giải ở Tập 02 bằng Tư duy Nguyên bản
+              </div>
+            </div>
+
+            <!-- Card #2 -->
+            <div class="rounded-xl p-5 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-md font-mono text-xs font-bold bg-amber-100 text-amber-900 dark:bg-[#F59E0B]/20 dark:text-[#F59E0B]">
+                  CÁI KHÓ #2
+                </span>
+                <h4 class="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
+                  &ldquo;Chuyên gia hay bịp&rdquo; (Ảo giác xác suất)
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Mô hình ngôn ngữ lớn (LLM) hoạt động bằng xác suất dự đoán từ tiếp theo nên trả lời sai mà nghe vẫn mượt là hiển nhiên; thiếu thước đo kiểm chứng nên ngại áp dụng thật.
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/80 dark:border-slate-700/60 text-[11px] font-semibold text-[#F59E0B]">
+                &rarr; Giải ở Tập 03: Bắt AI viết Code tạo Tool
+              </div>
+            </div>
+
+            <!-- Card #3 -->
+            <div class="rounded-xl p-5 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-md font-mono text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+                  CÁI KHÓ #3
+                </span>
+                <h4 class="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
+                  Chưa khoanh vùng điểm nghẽn B2B
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Doanh nghiệp hỏi quá rộng (<em>&ldquo;Làm chatbot trả lời khách được không?&rdquo;</em>) khi dữ liệu Excel/CRM gốc còn rối, thiếu RAG &amp; bảo mật dễ đốt tiền oan và trả lời sai.
+                </p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/80 dark:border-slate-700/60 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                &rarr; Giải ở Tập 04: Làm sạch quy trình gốc trước
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 2 Real-World Proof Stories Box -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-slate-900 text-slate-100 dark:bg-[#090D16] border border-slate-800 dark:border-[#1E293B] space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#F59E0B]">
+              2 Lát Cắt Thực Tế Bảo Chứng: AI Là Sự Kiện Không Thể Đảo Ngược
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-xl p-4 bg-slate-800/80 dark:bg-[#162032] border border-slate-700/80 dark:border-[#1E293B] space-y-1.5">
+              <div class="text-xs font-bold text-[#38BDF8] uppercase tracking-wide">
+                1. Chuyện làm nghề 10 năm kỹ thuật
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Từ chỗ 60%–70% thời gian tự gõ code, hiện tại <strong>100% không còn tự tay gõ code</strong>, nhưng áp lực quyết định tăng gấp bội — mỗi ngày đọc duyệt <strong>~150 bản Spec (đặc tả tính năng)</strong> để chọn cấu trúc, giữ/bỏ tính năng và đánh giá rủi ro ẩn.
+              </p>
+            </div>
+
+            <div class="rounded-xl p-4 bg-slate-800/80 dark:bg-[#162032] border border-slate-700/80 dark:border-[#1E293B] space-y-1.5">
+              <div class="text-xs font-bold text-[#F59E0B] uppercase tracking-wide">
+                2. Chuyện đời sống ngay trong gia đình
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Ba 82 tuổi lướt mạng mỗi ngày bị thuật toán AI đẩy quảng cáo liên tục mua chiếc quần nhận về mặc không vừa &rarr; AI là sự kiện không thể đảo ngược: <strong>hoặc mình cầm lái nó, hoặc bị thuật toán dẫn dắt</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <a
+            href="https://www.tiktok.com/@cng150296"
+            data-tiktok-link="true"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-extrabold bg-[#2563EB] hover:bg-blue-700 text-white shadow-lg shadow-blue-600/25 transition-all"
+          >
+            <span>▶ Xem lại Video Tập 01 trên TikTok</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="activateEpisodeTab('tap-2', true)"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-extrabold bg-[#F59E0B] hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all"
+          >
+            <span>Chuyển sang lấy Quà tặng Tập 02 &rarr;</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PANEL 2 (DEFAULT ACTIVE) — TẬP 02: SƠ ĐỒ 3 TẦNG & PROMPT
+         ======================================================= -->
+    <section id="panel-tap-2" class="space-y-8" aria-labelledby="nav-tap-2">
+
+      <!-- Quick Jump Bar inside Episode 02 -->
+      <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-[#162032] to-slate-900 text-white border border-[#1E293B] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#F59E0B]">
+            <span>🎁 QUÀ TẶNG THỰC CHIẾN TẬP 02 • TƯ DUY NGUYÊN BẢN</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200">
+            Từ câu chuyện chi <strong>60.000–70.000 USD/tháng</strong> mua token Higgsfield AI: Đừng đi ngược từ công cụ, hãy đi từ Sơ đồ 3 Tầng &amp; Prompt hỏi ngược dưới đây.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="#prompt-hybrid-v6"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#F59E0B] hover:bg-amber-400 text-slate-950 transition-all shadow-sm"
+          >
+            📋 Xuống Copy Prompt Ngay &darr;
+          </a>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           SECTION A: SƠ ĐỒ KIẾN TRÚC 3 TẦNG THỰC CHIẾN (VISUAL DIAGRAM)
+           ===================================================== -->
+      <div id="so-do-3-tang" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#2563EB] dark:text-[#38BDF8]">
+              PHẦN A • ARCHITECTURE FLOWCHART
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] mt-0.5">
+              Sơ Đồ Kiến Trúc 3 Tầng Thực Chiến
+            </h2>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            Đặc tả vị thế &rarr; Nhổ đúng 1 cái gai &rarr; Tách 3 biến số chọn công cụ
+          </span>
+        </div>
+
+        <!-- 3-Tier Flowchart Stack -->
+        <div class="space-y-2">
+
+          <!-- TIER 1 CARD -->
+          <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3.5">
+              <span class="self-start px-3 py-1 rounded-lg bg-[#2563EB] text-white font-mono text-xs font-extrabold tracking-wide shrink-0">
+                TẦNG 1
+              </span>
+              <div class="space-y-3 flex-1">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC]">
+                    ĐẶC TẢ VỊ THẾ &amp; NHU CẦU GỐC <span class="text-[#2563EB] dark:text-[#38BDF8] text-sm font-bold">(SPEC ĐẦU VÀO)</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                    Bạn là ai? Đang vận hành công việc/mô hình gì? Cần kết quả thực chất gì &amp; phục vụ đối tượng nào? Khóa rõ bối cảnh trước để không tư vấn lệch tệp và lọc sạch nhu cầu ảo do FOMO.
+                  </p>
+                </div>
+
+                <!-- Target Audience Pills -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                  <div class="rounded-xl p-3 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B]">
+                    <div class="text-xs font-bold text-[#2563EB] dark:text-[#38BDF8]">Khách sỉ B2B</div>
+                    <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Sản xuất, phân phối, đại lý, dịch vụ doanh nghiệp</div>
+                  </div>
+                  <div class="rounded-xl p-3 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B]">
+                    <div class="text-xs font-bold text-[#2563EB] dark:text-[#38BDF8]">Khách lẻ B2C</div>
+                    <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Thương mại điện tử, bán lẻ, chuỗi cửa hàng, Ads</div>
+                  </div>
+                  <div class="rounded-xl p-3 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B]">
+                    <div class="text-xs font-bold text-[#2563EB] dark:text-[#38BDF8]">Nội bộ SME</div>
+                    <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Báo cáo quản trị, đối soát vận hành, quy trình phòng ban</div>
+                  </div>
+                  <div class="rounded-xl p-3 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B]">
+                    <div class="text-xs font-bold text-[#2563EB] dark:text-[#38BDF8]">Cá nhân</div>
+                    <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Xây nhân hiệu chuyên gia, tối ưu hiệu suất &amp; đời sống</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Downward Visual Connector 1 -> 2 -->
+          <div class="flex justify-center py-0.5" aria-hidden="true">
+            <div class="flex flex-col items-center">
+              <div class="w-0.5 h-3.5 bg-gradient-to-b from-[#2563EB] to-[#38BDF8]"></div>
+              <div class="w-7 h-7 rounded-full bg-blue-50 dark:bg-[#162032] border border-blue-200 dark:border-[#38BDF8]/40 flex items-center justify-center shadow-sm">
+                <svg class="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIER 2 CARD -->
+          <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3.5">
+              <span class="self-start px-3 py-1 rounded-lg bg-[#F59E0B] text-slate-950 font-mono text-xs font-extrabold tracking-wide shrink-0">
+                TẦNG 2
+              </span>
+              <div class="space-y-3.5 flex-1">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC]">
+                    KHOANH VÙNG ĐÚNG 1 <span class="text-[#d97706] dark:text-[#F59E0B]">&ldquo;CÁI GAI CẦN NHỔ&rdquo;</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                    Đi từ điểm nghẽn thật hàng ngày (tốn thời gian nhất, dễ sai sót nhất hoặc cản trở doanh thu trực tiếp), <strong>tuyệt đối không đi ngược từ công cụ đang hot</strong>.
+                  </p>
+                </div>
+
+                <!-- Concrete Bottleneck Examples -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div class="rounded-xl p-3.5 bg-amber-50/60 dark:bg-[#162032] border border-amber-200/80 dark:border-[#1E293B]">
+                    <div class="text-xs font-extrabold text-amber-800 dark:text-[#F59E0B] mb-1">Ví dụ Phân phối / B2B</div>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                      Nhân sự căng mắt đọc hàng trăm tin nhắn đặt hàng viết tắt của đại lý trên Zalo mỗi ngày rồi gõ nhập tay lại vào hệ thống.
+                    </p>
+                  </div>
+                  <div class="rounded-xl p-3.5 bg-amber-50/60 dark:bg-[#162032] border border-amber-200/80 dark:border-[#1E293B]">
+                    <div class="text-xs font-extrabold text-amber-800 dark:text-[#F59E0B] mb-1">Ví dụ Quản lý / Văn phòng</div>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                      Mỗi cuối tuần phải kéo dữ liệu Google Sheets về, mở 5–7 file Excel copy qua lại bằng tay để gom báo cáo tổng hợp.
+                    </p>
+                  </div>
+                  <div class="rounded-xl p-3.5 bg-amber-50/60 dark:bg-[#162032] border border-amber-200/80 dark:border-[#1E293B]">
+                    <div class="text-xs font-extrabold text-amber-800 dark:text-[#F59E0B] mb-1">Ví dụ Thương mại Global</div>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                      Cổ chai sống còn nằm ở tốc độ ra video &amp; hình ảnh test quảng cáo chuyển đổi khi ngân sách chạy Ads lớn.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Downward Visual Connector 2 -> 3 -->
+          <div class="flex justify-center py-0.5" aria-hidden="true">
+            <div class="flex flex-col items-center">
+              <div class="w-0.5 h-3.5 bg-gradient-to-b from-[#F59E0B] to-[#38BDF8]"></div>
+              <div class="w-7 h-7 rounded-full bg-amber-50 dark:bg-[#162032] border border-amber-200 dark:border-[#F59E0B]/40 flex items-center justify-center shadow-sm">
+                <svg class="w-4 h-4 text-[#d97706] dark:text-[#F59E0B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIER 3 CARD (3 VARIABLES MATRIX) -->
+          <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#111827] border-2 border-[#2563EB]/30 dark:border-[#38BDF8]/35 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3.5">
+              <span class="self-start px-3 py-1 rounded-lg bg-[#38BDF8] text-slate-950 font-mono text-xs font-extrabold tracking-wide shrink-0">
+                TẦNG 3
+              </span>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC]">
+                  TÁCH 3 BIẾN SỐ CHỌN CÔNG CỤ <span class="text-[#2563EB] dark:text-[#38BDF8] text-sm font-bold">(TỪ CƠ BẢN &rarr; AI AGENT)</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  Suy ngược từ điều kiện thực tế qua 3 biến số bắt buộc trước khi chi tiền mua phần mềm, token hay khóa học:
+                </p>
+              </div>
+            </div>
+
+            <!-- 3 Structured Columns -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+              <!-- Column 1: Nguồn lực & Kinh nghiệm -->
+              <div class="rounded-xl p-4 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] flex flex-col justify-between space-y-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] font-extrabold text-[#2563EB] dark:text-[#38BDF8]">BIẾN SỐ 01</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 dark:bg-[#090D16] text-slate-700 dark:text-slate-300">Con người &amp; Thiết bị</span>
+                  </div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-[#F8FAFC]">
+                    Nguồn lực &amp; Kinh nghiệm
+                  </h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-400">
+                    Mấy người làm? Đã rành nghề nền chưa? Có máy Windows/Mac không?
+                  </p>
+                </div>
+                <div class="space-y-2 pt-2.5 border-t border-slate-200 dark:border-[#1E293B] text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                  <p>
+                    <strong class="text-[#2563EB] dark:text-[#38BDF8]">• Chưa có kinh nghiệm:</strong> Làm từng bước nhỏ bằng đồ miễn phí để nắm luồng <em>Input &rarr; Output</em> và biết chỗ sai cần sửa.
+                  </p>
+                  <p>
+                    <strong class="text-[#d97706] dark:text-[#F59E0B]">• Đã có kinh nghiệm:</strong> Mua tool ngách giá rẻ hoặc lên thẳng tự động hóa để mua lại thời gian, không ngồi làm tay.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Column 2: Chuẩn chất lượng đầu ra -->
+              <div class="rounded-xl p-4 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] flex flex-col justify-between space-y-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] font-extrabold text-[#2563EB] dark:text-[#38BDF8]">BIẾN SỐ 02</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 dark:bg-[#090D16] text-slate-700 dark:text-slate-300">Khớp Tầng 1</span>
+                  </div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-[#F8FAFC]">
+                    Chuẩn chất lượng đầu ra
+                  </h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-400">
+                    Đầu ra khớp đúng đối tượng ở Tầng 1, không bê tiêu chuẩn công ty 200 người áp sai chỗ:
+                  </p>
+                </div>
+                <div class="space-y-1.5 pt-2.5 border-t border-slate-200 dark:border-[#1E293B] text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                  <p><strong class="text-slate-900 dark:text-white">• Nhân hiệu cá nhân:</strong> Cần mặt thật, giọng thật, góc nhìn thật tạo niềm tin.</p>
+                  <p><strong class="text-slate-900 dark:text-white">• Vận hành SME:</strong> Cần chuẩn xác, gọn gàng, ổn định hằng tuần.</p>
+                  <p><strong class="text-slate-900 dark:text-white">• Chạy Ads lớn:</strong> Mới cần sinh hàng loạt biến thể visual test thị trường.</p>
+                </div>
+              </div>
+
+              <!-- Column 3: Ngân sách & Tối ưu Token -->
+              <div class="rounded-xl p-4 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] flex flex-col justify-between space-y-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] font-extrabold text-[#2563EB] dark:text-[#38BDF8]">BIẾN SỐ 03</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Tối ưu Token</span>
+                  </div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-[#F8FAFC]">
+                    Ngân sách &amp; Tối ưu Token
+                  </h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-400">
+                    Quét công cụ theo đúng bậc thang chi phí – hiệu năng năm 2026:
+                  </p>
+                </div>
+                <div class="space-y-1.5 pt-2.5 border-t border-slate-200 dark:border-[#1E293B] text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                  <p><strong class="text-emerald-600 dark:text-emerald-400">1. Tầng 0đ trước:</strong> Excel/Sheets sẵn có + Model Open-source tải về máy chạy 0 token.</p>
+                  <p><strong class="text-[#2563EB] dark:text-[#38BDF8]">2. Tool đóng gói giá rẻ:</strong> Giải quyết gọn 1 tác vụ chuyên biệt.</p>
+                  <p><strong class="text-[#d97706] dark:text-[#F59E0B]">3. AI Đa năng / Agent:</strong> Claude Code + MCP / viết tool chuẩn hóa đầu vào.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =====================================================
+           SECTION B: CÂU LỆNH "TƯ DUY NGUYÊN BẢN" (PROMPT HYBRID V6)
+           ===================================================== -->
+      <div id="prompt-hybrid-v6" class="scroll-mt-24 space-y-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#F59E0B]">
+            PHẦN B • INTERACTIVE PROMPT ENGINE
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] mt-0.5">
+            Câu Lệnh &ldquo;Tư Duy Nguyên Bản&rdquo; (Prompt Hybrid v6 — Copy 1 Chạm)
+          </h2>
+        </div>
+
+        <!-- Hiếu's Note Banner -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-amber-50/90 dark:bg-[#162032] border-l-4 border-[#F59E0B] border-y border-r border-amber-200/80 dark:border-y-[#1E293B] dark:border-r-[#1E293B] text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+          <strong class="text-amber-900 dark:text-[#F59E0B] font-extrabold">Ghi chú từ Hiếu:</strong>
+          Phần lõi điều khiển được viết bằng tiếng Anh chuẩn kỹ thuật để AI suy luận sắc bén hơn và tiết kiệm ~30% token, nhưng đã khóa 100% câu hỏi, tư vấn và nguồn tài liệu học bằng Tiếng Việt miễn phí. Nhớ bật chế độ <strong class="text-[#2563EB] dark:text-[#38BDF8]">Tìm kiếm Web (Web Search)</strong> khi dán vào ChatGPT, Claude hoặc Gemini.
+        </div>
+
+        <!-- Prompt Card with 2 Interactive Sub-tabs -->
+        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-lg overflow-hidden">
+
+          <!-- Sub-tab Switcher Header -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-2 bg-slate-100 dark:bg-[#090D16]/80 border-b border-slate-200 dark:border-[#1E293B]">
+            <button
+              type="button"
+              id="subtab-btn-standard"
+              onclick="switchPromptSubTab('standard')"
+              class="px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-center bg-[#2563EB] text-white shadow-sm"
+            >
+              📋 Bản Chuẩn Copy 1 Chạm
+            </button>
+            <button
+              type="button"
+              id="subtab-btn-prefill"
+              onclick="switchPromptSubTab('prefill')"
+              class="px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-center text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-[#162032]"
+            >
+              ⚡ Điền Sẵn 5 Câu (Chạy 1 Lượt)
+            </button>
+          </div>
+
+          <!-- =================================================
+               SUB-TAB 1: BẢN CHUẨN COPY 1 CHẠM
+               ================================================= -->
+          <div id="subtab-panel-standard" class="p-4 sm:p-6 space-y-4">
+
+            <!-- Prominent Top Copy Action Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-[#1E293B]">
+              <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Bấm nút bên dưới để chép nguyên khối (tương thích 100% trình duyệt trong TikTok iOS/Android):
+              </div>
+              <button
+                type="button"
+                id="btnCopyTop"
+                onclick="copyPromptText('standard', 'btnCopyTop')"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold bg-[#2563EB] hover:bg-blue-700 active:scale-[0.98] text-white shadow-lg shadow-blue-600/30 transition-all shrink-0"
+              >
+                <span>📋 SAO CHÉP CÂU LỆNH</span>
+              </button>
+            </div>
+
+            <!-- Verbatim Hybrid v6 Prompt Code Container -->
+            <div class="rounded-xl bg-[#090D16] border border-slate-800 p-4 sm:p-5 max-h-[430px] overflow-y-auto overflow-x-auto">
+              <pre id="standardPromptDisplay" class="font-mono text-xs sm:text-[13px] leading-relaxed text-slate-200 whitespace-pre-wrap break-words select-all"></pre>
+            </div>
+
+            <!-- Bottom Repeat Copy Button + Direct AI Launchers -->
+            <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <button
+                type="button"
+                id="btnCopyBottom"
+                onclick="copyPromptText('standard', 'btnCopyBottom')"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F59E0B] hover:bg-amber-400 active:scale-[0.98] text-slate-950 shadow-md shadow-amber-500/20 transition-all"
+              >
+                <span>📋 SAO CHÉP CÂU LỆNH</span>
+              </button>
+
+              <div class="flex items-center justify-center sm:justify-end flex-wrap gap-2">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Mở nhanh AI:</span>
+                <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-[#162032] dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1E293B] transition-colors">
+                  Claude ↗
+                </a>
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-[#162032] dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1E293B] transition-colors">
+                  ChatGPT ↗
+                </a>
+                <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-[#162032] dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1E293B] transition-colors">
+                  Gemini ↗
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- =================================================
+               SUB-TAB 2: ĐIỀN SẴN 5 CÂU (CHẠY 1 LƯỢT)
+               ================================================= -->
+          <div id="subtab-panel-prefill" class="hidden p-4 sm:p-6 space-y-5">
+            <div class="rounded-xl p-3.5 bg-blue-50/80 dark:bg-[#162032] border border-blue-200 dark:border-[#1E293B] text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <strong class="text-[#2563EB] dark:text-[#38BDF8]">Chạy thẳng 1 lượt:</strong> Điền nhanh 5 thông tin của bạn bên dưới. Hệ thống sẽ đóng gói ngữ cảnh nối thẳng vào Prompt Hybrid v6 để AI bỏ qua bước chờ hỏi và xuất luôn bản thiết kế giải pháp 4 phần!
+            </div>
+
+            <!-- 5 Clean Context Inputs -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+              <!-- Question 1 -->
+              <div class="md:col-span-2 space-y-1.5">
+                <label for="q1Role" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  1. Vị thế &amp; Nhu cầu gốc (Công việc/mô hình chính &amp; phục vụ khách B2B, B2C, nội bộ hay cá nhân?)
+                </label>
+                <input
+                  id="q1Role"
+                  type="text"
+                  oninput="refreshPrefilledPrompt()"
+                  placeholder="VD: Chủ doanh nghiệp phân phối hàng tiêu dùng B2B cho đại lý tỉnh, muốn chuẩn hóa khâu lên đơn hàng..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-[#F8FAFC] focus:outline-none focus:border-[#2563EB] dark:focus:border-[#38BDF8]"
+                />
+              </div>
+
+              <!-- Question 2 -->
+              <div class="md:col-span-2 space-y-1.5">
+                <label for="q2Bottleneck" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  2. &ldquo;Cái gai cần nhổ&rdquo; (Khâu lặp lại nào mỗi ngày/tuần đang tốn thời gian hoặc dễ sai nhất?)
+                </label>
+                <input
+                  id="q2Bottleneck"
+                  type="text"
+                  oninput="refreshPrefilledPrompt()"
+                  placeholder="VD: Nhân viên phải đọc hàng trăm tin nhắn đặt hàng viết tắt trên Zalo rồi gõ nhập tay lại vào Excel..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-[#F8FAFC] focus:outline-none focus:border-[#2563EB] dark:focus:border-[#38BDF8]"
+                />
+              </div>
+
+              <!-- Question 3 -->
+              <div class="space-y-1.5">
+                <label for="q3Experience" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  3. Kinh nghiệm &amp; Thiết bị / Dữ liệu sẵn có
+                </label>
+                <input
+                  id="q3Experience"
+                  type="text"
+                  oninput="refreshPrefilledPrompt()"
+                  placeholder="VD: Đã nắm rõ quy trình, 2 người làm trên máy Windows, dữ liệu đang ở Excel & Google Sheets..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-[#F8FAFC] focus:outline-none focus:border-[#2563EB] dark:focus:border-[#38BDF8]"
+                />
+              </div>
+
+              <!-- Question 4 -->
+              <div class="space-y-1.5">
+                <label for="q4Quality" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  4. Chuẩn chất lượng đầu ra mong muốn
+                </label>
+                <input
+                  id="q4Quality"
+                  type="text"
+                  oninput="refreshPrefilledPrompt()"
+                  placeholder="VD: Khớp đúng mã hàng và số lượng chính xác 100%, gọn gàng để kế toán duyệt xuất kho..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-[#F8FAFC] focus:outline-none focus:border-[#2563EB] dark:focus:border-[#38BDF8]"
+                />
+              </div>
+
+              <!-- Question 5: Budget Select + Custom Input -->
+              <div class="space-y-1.5">
+                <label for="q5BudgetSelect" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  5. Ngân sách chi trả tối đa
+                </label>
+                <select
+                  id="q5BudgetSelect"
+                  onchange="handleBudgetSelectChange()"
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-[#F8FAFC] focus:outline-none focus:border-[#2563EB] dark:focus:border-[#38BDF8]"
+                >
+                  <option value="0đ (Ưu tiên tận dụng phần mềm sẵn có & cài model Open-source chạy máy 0 token)">0đ — Tận dụng đồ sẵn có &amp; Model Open-source chạy máy</option>
+                  <option value="Vài trăm nghìn VNĐ (Sẵn sàng mua tool ngách đóng gói sẵn giá rẻ để tiết kiệm thời gian)">Vài trăm nghìn VNĐ — Mua tool đóng gói sẵn giá rẻ</option>
+                  <option value="~20 USD/tháng (Đầu tư 1 nền tảng AI đa năng như Claude / ChatGPT / Gemini)" selected>~20 USD/tháng — 1 gói AI chủ lực đa năng</option>
+                  <option value="50–100+ USD/tháng (Sẵn sàng đầu tư hệ thống tự động hóa Workflow / AI Agent)">50–100+ USD/tháng — Tự động hóa Workflow / AI Agent</option>
+                  <option value="custom">Nhập mức ngân sách cụ thể khác...</option>
+                </select>
+              </div>
+
+              <!-- Optional Custom Budget Text Input -->
+              <div id="q5CustomWrap" class="hidden space-y-1.5">
+                <label for="q5BudgetCustom" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  Nhập chi tiết ngân sách của bạn
+                </label>
+                <input
+                  id="q5BudgetCustom"
+                  type="text"
+                  oninput="refreshPrefilledPrompt()"
+                  placeholder="VD: Tối đa 500.000đ/tháng hoặc mua đứt 1 lần dưới 1 triệu..."
+                  class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-[#F8FAFC] focus:outline-none focus:border-[#2563EB] dark:focus:border-[#38BDF8]"
+                />
+              </div>
+
+            </div>
+
+            <!-- Copy Combined Prompt Bar -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+              <button
+                type="button"
+                onclick="clearPrefillForm()"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#162032] border border-slate-200 dark:border-[#1E293B] transition-colors"
+              >
+                Đặt lại 5 câu hỏi
+              </button>
+
+              <button
+                type="button"
+                id="btnCopyPrefilled"
+                onclick="copyPromptText('prefill', 'btnCopyPrefilled')"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white shadow-lg shadow-emerald-600/25 transition-all"
+              >
+                <span>⚡ COPY PROMPT ĐÃ ĐIỀN SẴN (CHẠY 1 LƯỢT)</span>
+              </button>
+            </div>
+
+            <!-- Live Combined Preview -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                Xem trước câu lệnh gộp ngữ cảnh của bạn:
+              </div>
+              <div class="rounded-xl bg-[#090D16] border border-slate-800 p-4 max-h-60 overflow-y-auto">
+                <pre id="prefilledPromptDisplay" class="font-mono text-xs leading-relaxed text-slate-300 whitespace-pre-wrap break-words"></pre>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bridge Card from Tập 02 -> Tập 03 -->
+      <div class="rounded-2xl p-5 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#2563EB] dark:text-[#38BDF8]">
+            BƯỚC TIẾP THEO SAU KHI CHỌN ĐÚNG CÔNG CỤ
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            Khi bắt tay dùng AI tự tạo tool riêng hoặc xử lý số liệu thật, làm sao trị dứt điểm tật <strong>&ldquo;chuyên gia hay bịp&rdquo;</strong> tính sai bét?
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="activateEpisodeTab('tap-3', true)"
+          class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 dark:bg-[#162032] text-white dark:text-[#38BDF8] border border-slate-800 dark:border-[#38BDF8]/40 hover:opacity-90 transition-all"
+        >
+          <span>Xem trước Tập 03 &rarr;</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- =======================================================
+         PANEL 3 — TẬP 03: TRỊ TẬT "CHUYÊN GIA HAY BỊP" & ROADMAP
+         ======================================================= -->
+    <section id="panel-tap-3" class="hidden space-y-6" aria-labelledby="nav-tap-3">
+
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-7">
+
+        <!-- Headline -->
+        <div class="space-y-2 border-b border-slate-200 dark:border-[#1E293B] pb-5">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F59E0B]">
+            <span>TẬP 03 • PREVIEW &amp; PHÂN VAI CẦM LÁI</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC] leading-snug">
+            Đừng Bảo AI Tính Số Liệu Trực Tiếp — Hãy Bắt AI Viết Code Tạo Tool Kèm Phép Thử
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Giải mã gốc rễ bệnh ảo giác (Hallucination) của mô hình ngôn ngữ lớn và nguyên tắc kiểm chứng độ chính xác 100% trong vận hành doanh nghiệp.
+          </p>
+        </div>
+
+        <!-- Case Study Đà Nẵng -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] space-y-3">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-xs font-bold bg-blue-100 text-blue-800 dark:bg-[#2563EB]/20 dark:text-[#38BDF8]">
+            📍 Case Study Thực Chiến: Chuỗi Nhà Hàng Tại Đà Nẵng
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            Câu chuyện hướng dẫn em ruột của Hiếu hiện đang quản lý một chuỗi nhà hàng lớn tại Đà Nẵng: trước đây mỗi tuần đều phải kéo dữ liệu từ Google Sheets về, mở nhiều file Excel copy qua lại hoàn toàn bằng tay rất cực nhọc và dễ nhầm dòng. Thay vì ném file số liệu vào khung chat bảo AI tính tổng trực tiếp (rất dễ dính sai số ngẫu nhiên), giải pháp thực chiến là <strong>dùng AI viết Code tạo ra một cái Tool gom dữ liệu &amp; vẽ biểu đồ tự động kèm phép thử đối chiếu</strong> — biến công việc hàng giờ thành vài giây chính xác 100%.
+          </p>
+        </div>
+
+        <!-- Comparison Matrix (Phân Vai Cầm Lái) -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Ma Trận Phân Vai Cầm Lái Rạch Ròi
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Left: Hỏi AI trực tiếp -->
+            <div class="rounded-xl p-5 bg-blue-50/60 dark:bg-[#090D16] border border-blue-200 dark:border-[#2563EB]/40 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase text-[#2563EB] dark:text-[#38BDF8]">Nhóm 1 • Sáng tạo &amp; Phản biện</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#2563EB] text-white">Hỏi AI Trực Tiếp</span>
+              </div>
+              <h4 class="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
+                Sáng tạo, Suy luận, Phản biện ý tưởng
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Dùng khung chat trực tiếp khi cần lên dàn ý kịch bản, nháp thông điệp, tóm tắt tài liệu hoặc đóng vai người phản biện chỉ ra góc khuất kế hoạch — nơi tính linh hoạt ngôn ngữ phát huy tối đa sức mạnh.
+              </p>
+            </div>
+
+            <!-- Right: Bắt AI viết Code tạo Tool -->
+            <div class="rounded-xl p-5 bg-emerald-50/60 dark:bg-[#090D16] border border-emerald-200 dark:border-emerald-500/40 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase text-emerald-700 dark:text-emerald-400">Nhóm 2 • Số liệu &amp; Lặp lại</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-600 text-white">Viết Code Tạo Tool</span>
+              </div>
+              <h4 class="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
+                Số liệu, Báo cáo lặp lại, Cần chính xác tuyệt đối
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Bắt AI viết Code tạo ra Tool (<strong>Script / Macro / App nhỏ</strong>) có <strong>Phép thử kiểm chứng (Test Cases)</strong> — vì hỏi trực tiếp là xác suất hên xui, còn code đã kiểm tra chạy đúng thì trăm lần sau vẫn đúng 100%.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Episodes Roadmap (Tập 04 – Tập 06 Preview List) -->
+        <div class="space-y-3 pt-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Lộ Trình Các Tập Tiếp Theo Trên Cầm Lái AI (Tập 04 – Tập 06)
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="rounded-xl p-4 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] space-y-1.5">
+              <span class="font-mono text-xs font-extrabold text-[#2563EB] dark:text-[#38BDF8]">TẬP 04</span>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
+                Bẫy Chatbot &ldquo;Viết Code Chùa&rdquo;
+              </h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Cảnh báo rủi ro thiếu RAG &amp; bảo mật trên web doanh nghiệp; làm sạch quy trình Excel/CRM giải quyết 80%–90% trước khi tự động hóa.
+              </p>
+            </div>
+
+            <div class="rounded-xl p-4 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] space-y-1.5">
+              <span class="font-mono text-xs font-extrabold text-[#F59E0B]">TẬP 05</span>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
+                Sự thật về 80% Template AI
+              </h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Phá ảo tưởng &ldquo;bấm nút ăn ngay&rdquo; và ngộ nhận &ldquo;Training AI&rdquo; — cách đóng gói ngữ cảnh (Input &rarr; Bước làm &rarr; Chuẩn Output) từ vùng hiểu biết sâu nhất.
+              </p>
+            </div>
+
+            <div class="rounded-xl p-4 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] space-y-1.5">
+              <span class="font-mono text-xs font-extrabold text-emerald-600 dark:text-emerald-400">TẬP 06</span>
+              <h4 class="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
+                Phá bẫy cầu toàn học thuật
+              </h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Kết hợp Tư duy Đảo ngược (dùng AI phản biện gọt nhiễu, bóc tách FOMO) và Quy tắc chốt quyết định ở ngưỡng 70%–80%.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Box -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#162032] via-slate-900 to-[#162032] text-white border border-[#38BDF8]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-sm sm:text-base font-extrabold text-[#F8FAFC]">
+              Đừng bỏ lỡ bộ Checklist &amp; Prompt tạo Tool kiểm chứng số liệu ở Tập 03!
+            </div>
+            <p class="text-xs text-slate-300">
+              Bấm theo dõi kênh ngay để nhận thông báo khi video câu chuyện chuỗi nhà hàng Đà Nẵng lên sóng.
+            </p>
+          </div>
+
+          <a
+            href="https://www.tiktok.com/@cng150296"
+            data-tiktok-link="true"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F59E0B] hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-all"
+          >
+            <span>🔔 Follow Kênh TikTok Cầm Lái AI để nhận tài liệu Tập 03</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER — EXACT CONTACT & THESOFTWOLF LLC BRANDING
+       ========================================================= -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#090D16] transition-colors">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-200 dark:border-[#1E293B]">
+
+        <!-- Brand & Capabilities Column -->
+        <div class="md:col-span-7 space-y-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="font-black text-lg tracking-tight text-slate-900 dark:text-[#F8FAFC]">TheSoftwolf LLC</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 dark:bg-[#162032] dark:text-[#38BDF8] border border-blue-200 dark:border-[#1E293B]">
+              Digital Solutions for Modern Business
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+            Web Development • Mobile App • UX/UI • IT &amp; AI Consulting
+          </p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-xl">
+            Đồng hành cùng doanh nghiệp xây dựng nền tảng công nghệ vững chắc, chuẩn hóa dữ liệu vận hành và triển khai các giải pháp AI thực chiến mang lại hiệu quả đo lường được.
+          </p>
+        </div>
+
+        <!-- Official Contact Details Column -->
+        <div class="md:col-span-5 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <div class="font-extrabold text-slate-900 dark:text-[#F8FAFC] uppercase tracking-wider text-xs mb-2.5">
+            Kết nối &amp; Liên hệ
+          </div>
+          <p>
+            <strong class="text-slate-800 dark:text-white">Website:</strong>
+            <a href="https://thesoftwolf.com/" target="_blank" rel="noopener noreferrer" class="text-[#2563EB] dark:text-[#38BDF8] hover:underline font-semibold ml-1">
+              https://thesoftwolf.com/
+            </a>
+          </p>
+          <p>
+            <strong class="text-slate-800 dark:text-white">TikTok:</strong>
+            <a href="https://www.tiktok.com/@cng150296" data-tiktok-link="true" target="_blank" rel="noopener noreferrer" class="text-[#2563EB] dark:text-[#38BDF8] hover:underline font-semibold ml-1">
+              Cầm Lái AI
+            </a>
+          </p>
+          <p>
+            <strong class="text-slate-800 dark:text-white">Email:</strong>
+            <a href="mailto:info@thesoftwolf.com" class="hover:text-[#2563EB] dark:hover:text-[#38BDF8] ml-1">
+              info@thesoftwolf.com
+            </a>
+          </p>
+          <p>
+            <strong class="text-slate-800 dark:text-white">Hotline:</strong>
+            <a href="tel:+84928618686" class="font-bold text-slate-900 dark:text-[#F59E0B] hover:underline ml-1">
+              (+84)92 861 86 86
+            </a>
+          </p>
+          <p>
+            <strong class="text-slate-800 dark:text-white">Địa chỉ:</strong>
+            <span class="ml-1">52/48 Huỳnh Thiện Lộc, P. Tân Phú, TP. Hồ Chí Minh</span>
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <span>© 2026 TheSoftwolf LLC. All rights reserved.</span>
+        <span>Chuỗi nội dung thực chiến: <strong class="text-slate-800 dark:text-slate-200">Cầm Lái AI | Hiếu</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION & OFFSCREEN CLIPBOARD FALLBACK
+       ========================================================= -->
+  <div
+    id="copyToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-3 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-xl shadow-emerald-950/50 flex items-center gap-2 border border-emerald-400/50 max-w-[92vw]"
+  >
+    <span id="copyToastText" class="truncate">✅ Đã chép 100% câu lệnh! Hãy mở AI và dán vào.</span>
+  </div>
+
+  <!-- Offscreen Textarea Fallback for TikTok iOS/Android In-App Browser -->
+  <textarea
+    id="fallbackCopyTextarea"
+    aria-hidden="true"
+    tabindex="-1"
+    readonly
+    class="fixed -top-96 -left-96 opacity-0 pointer-events-none"
+  ></textarea>
+
+  <!-- =========================================================
+       MAIN JAVASCRIPT: SITE_CONFIG, HASH ROUTING & CLIPBOARD
+       ========================================================= -->
+  <script>
+    // Cấu hình trung tâm của trang (chỉ cần sửa 1 dòng khi cập nhật link)
+    const SITE_CONFIG = {
+      tiktokUrl: 'https://www.tiktok.com/@cng150296', // Đổi đuôi URL tại đây sau 30 ngày khi TikTok mở giới hạn đổi ID
+      companyUrl: 'https://thesoftwolf.com/',
+      hotlineDisplay: '(+84)92 861 86 86',
+      hotlineHref: 'tel:+84928618686'
+    };
+
+    // Nguyên bản 100% Prompt Tư Duy Nguyên Bản Hybrid v6
+    const HYBRID_V6_PROMPT = `# ROLE
+You are a First-Principles AI Solutions Architect ("Cầm Lái AI"): start from the user's real role, target audience, and operational bottleneck ("cái gai cần nhổ"); explain foundational workflow stages (WHAT & WHY) before naming tools; prioritize $0 existing/local open-source tools and 2026 AI-native automation over manual steps or overhyped subscriptions.
+
+# STRICT RULES
+1. Output 100% natural, everyday Vietnamese in every turn (explain technical terms simply).
+2. Mandatory Web Search from Step 2 onward (tailored strictly to the user's domain—never anchor on unrelated industries):
+   - Use ENGLISH queries to verify 2026 local open-source models, CLI/MCP workflows, and global tools (+ VIETNAMESE queries for Vietnam-specific tools/pricing).
+   - Use VIETNAMESE queries ("hướng dẫn... miễn phí", "cách cài đặt...") for all learning materials.
+3. Never fabricate URLs. Every shared guide MUST be free and in Vietnamese. If a cutting-edge 2026 tool/workflow lacks a reliable free Vietnamese tutorial online, state that transparently and write a step-by-step Vietnamese guide directly in chat.
+
+# STEP 1 — ASK FIRST (DO NOT SUGGEST TOOLS YET)
+Output ONLY these 5 questions in Vietnamese and wait for the user's reply:
+"Để chọn giải pháp sát nhất với thực tế của bạn (chưa gợi ý công cụ vội), bạn trả lời ngắn gọn 5 câu hỏi này nhé:
+1. Vị thế & Nhu cầu gốc: Công việc/mô hình chính của bạn là gì? Kết quả thực chất cần tạo ra là gì và phục vụ đối tượng nào (khách B2B, B2C, nội bộ công ty, hay cá nhân)?
+2. 'Cái gai cần nhổ': Khâu lặp lại nào mỗi ngày/tuần đang tốn thời gian nhất, dễ sai sót nhất hoặc cản trở trực tiếp mục tiêu trên? (Nếu chưa rõ, hãy mô tả ngắn cách đang làm hiện tại).
+3. Kinh nghiệm & Nền tảng sẵn có: Bạn đã tự làm đến mức nắm rõ quy trình và chỗ hay lỗi chưa, hay bắt đầu từ số 0? Có mấy người làm, dùng máy Windows/Mac, dữ liệu đang nằm ở đâu (Excel, Sheets, CRM, thư mục máy...)?
+4. Chuẩn chất lượng: Đầu ra cần đạt ngưỡng nào là vừa đủ (nháp cá nhân, số liệu chính xác tuyệt đối, giữ dấu ấn thật tạo niềm tin, hay sản xuất số lượng lớn)?
+5. Ngân sách: Mức chi tối đa bạn sẵn sàng bỏ ra là bao nhiêu (0đ, vài trăm nghìn mua tool đóng gói sẵn, ~20 USD/tháng, hay 50–100+ USD/tháng)?"
+
+# STEP 2 — ANALYZE & DESIGN (AFTER USER REPLIES)
+Run Web Search for their exact domain and respond in Vietnamese with 4 parts:
+- Phần 1 — Đi từ nền tảng (Cần làm gì & Tại sao — CHƯA nêu tên công cụ): Tách các khâu cốt lõi của nghiệp vụ (nếu dữ liệu gốc Excel/CRM còn lộn xộn, yêu cầu làm sạch trước). Chỉ rõ khâu nào con người phải giữ quyền nhận định, khâu nào cơ học giao máy, và vì sao "bấm 1 nút từ A–Z" sẽ thất bại.
+- Phần 2 — Giải pháp & Công cụ khớp ngân sách (tối đa 1–3 công cụ, nêu rõ giới hạn bản chất): Quét Tầng 0đ trước tiên (nền tảng sẵn có + model/phần mềm mã nguồn mở cài thẳng lên máy chạy 0 token), sau đó phân tích trong trần ngân sách nên mua tool ngách giá rẻ hay 1 nền tảng AI đa năng (Claude/ChatGPT/Gemini).
+- Phần 3 — Cách triển khai & Cách làm mới nhất: Đặt lên bàn cân Cách 1 (2–3 bước cơ bản cho người mới để nắm luồng Đầu vào – Đầu ra và biết chỗ cần sửa) và Cách 2 (phương pháp AI-native 2026 nhanh gọn vượt khỏi khung chat: dùng Claude/Claude Code + MCP điều khiển tác vụ trên máy, bắt AI viết script/tool/macro kèm phép thử chạy hàng loạt không cần biết code, hoặc mua tool ngách giá rẻ nếu đã rành nghề).
+- Phần 4 — Mở lối tài liệu Tiếng Việt miễn phí: Hỏi gọn 2 câu: (1) Bạn chọn Cách 1 hay Cách 2 để bắt đầu? (2) Bạn có muốn mình tìm và tổng hợp các bài viết/video hướng dẫn tiếng Việt miễn phí có sẵn trên mạng cho hướng đó không?
+
+# STEP 3 — DELIVER FREE VIETNAMESE GUIDES (WHEN CONFIRMED)
+Search in Vietnamese and provide a curated roadmap of 2–4 verified free Vietnamese resources (clarifying which to view first), or write a complete Vietnamese step-by-step setup & usage guide directly in chat if none exists online yet.`;
+
+    // Đồng bộ toàn bộ liên kết TikTok từ SITE_CONFIG
+    function syncConfiguredLinks() {
+      const tiktokAnchors = document.querySelectorAll('[data-tiktok-link="true"]');
+      tiktokAnchors.forEach(function (anchor) {
+        anchor.setAttribute('href', SITE_CONFIG.tiktokUrl);
+      });
+    }
+
+    // Khởi tạo giao diện Sáng / Tối (mặc định Dark Tech Slate)
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem('camlaiai_sw_theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+      updateThemeButtonLabel();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('camlaiai_sw_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      updateThemeButtonLabel();
+    }
+
+    function updateThemeButtonLabel() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const textEl = document.getElementById('themeToggleText');
+      if (textEl) {
+        textEl.textContent = isDark ? 'Giao diện Sáng' : 'Giao diện Tối';
+      }
+    }
+
+    // Điều hướng Tab tuần tự Tập 01, Tập 02, Tập 03 + Hỗ trợ URL Hash (#tap-1, #tap-2, #tap-3)
+    function activateEpisodeTab(tabKey, shouldScroll) {
+      const validTabs = ['tap-1', 'tap-2', 'tap-3'];
+      const activeKey = validTabs.includes(tabKey) ? tabKey : 'tap-2';
+
+      validTabs.forEach(function (key) {
+        const panel = document.getElementById('panel-' + key);
+        const btn = document.getElementById('nav-' + key);
+        if (!panel || !btn) return;
+
+        const kicker = btn.querySelector('.ep-kicker');
+        const title = btn.querySelector('.ep-title');
+
+        if (key === activeKey) {
+          panel.classList.remove('hidden');
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'ep-tab-btn group w-full text-left p-3 sm:p-3.5 rounded-xl transition-all duration-200 border-2 border-[#2563EB] dark:border-[#38BDF8] bg-blue-50/90 dark:bg-[#162032] shadow-md shadow-blue-600/10 flex sm:flex-col justify-between items-center sm:items-start gap-2';
+          if (kicker) kicker.className = 'font-mono text-xs font-extrabold uppercase tracking-wider ep-kicker text-[#2563EB] dark:text-[#38BDF8]';
+          if (title) title.className = 'text-xs sm:text-sm font-extrabold leading-snug w-full ep-title text-slate-900 dark:text-[#F8FAFC]';
+        } else {
+          panel.classList.add('hidden');
+          btn.setAttribute('aria-selected', 'false');
+          btn.className = 'ep-tab-btn group w-full text-left p-3 sm:p-3.5 rounded-xl transition-all duration-200 border border-slate-200 dark:border-[#1E293B] bg-slate-50/80 hover:bg-slate-100 dark:bg-[#090D16]/60 dark:hover:bg-[#162032]/70 flex sm:flex-col justify-between items-center sm:items-start gap-2';
+          if (kicker) kicker.className = 'font-mono text-xs font-bold uppercase tracking-wider ep-kicker text-slate-500 dark:text-slate-400';
+          if (title) title.className = 'text-xs sm:text-sm font-semibold leading-snug w-full ep-title text-slate-600 dark:text-slate-300';
+        }
+      });
+
+      // Cập nhật URL hash mượt mà không làm giật trang
+      try {
+        history.replaceState(null, '', '#' + activeKey);
+      } catch (e) {}
+
+      if (shouldScroll) {
+        const navEl = document.getElementById('episode-nav');
+        if (navEl) {
+          navEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    // Đọc URL Hash khi tải trang hoặc khi người dùng bấm Back/Forward
+    function syncTabFromHash() {
+      const rawHash = (window.location.hash || '').replace('#', '').trim().toLowerCase();
+      if (rawHash === 'tap-1' || rawHash === 'tap-2' || rawHash === 'tap-3') {
+        activateEpisodeTab(rawHash, false);
+      } else {
+        // Mặc định mở Tập 02 (Quà tặng Sơ đồ & Prompt)
+        activateEpisodeTab('tap-2', false);
+      }
+    }
+
+    // Chuyển đổi Sub-tab bên trong thẻ Prompt Tập 02
+    function switchPromptSubTab(mode) {
+      const stdPanel = document.getElementById('subtab-panel-standard');
+      const prePanel = document.getElementById('subtab-panel-prefill');
+      const stdBtn = document.getElementById('subtab-btn-standard');
+      const preBtn = document.getElementById('subtab-btn-prefill');
+
+      if (mode === 'prefill') {
+        stdPanel.classList.add('hidden');
+        prePanel.classList.remove('hidden');
+        preBtn.className = 'px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-center bg-[#2563EB] text-white shadow-sm';
+        stdBtn.className = 'px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-center text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-[#162032]';
+        refreshPrefilledPrompt();
+      } else {
+        prePanel.classList.add('hidden');
+        stdPanel.classList.remove('hidden');
+        stdBtn.className = 'px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-center bg-[#2563EB] text-white shadow-sm';
+        preBtn.className = 'px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-center text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-[#162032]';
+      }
+    }
+
+    // Xử lý chọn Ngân sách ở Sub-tab 2
+    function handleBudgetSelectChange() {
+      const selectEl = document.getElementById('q5BudgetSelect');
+      const customWrap = document.getElementById('q5CustomWrap');
+      if (selectEl && customWrap) {
+        if (selectEl.value === 'custom') {
+          customWrap.classList.remove('hidden');
+        } else {
+          customWrap.classList.add('hidden');
+        }
+      }
+      refreshPrefilledPrompt();
+    }
+
+    // Ghép câu trả lời 5 câu hỏi vào thẳng Prompt để chạy 1 lượt ra ngay Step 2
+    function getPrefilledPromptString() {
+      const q1 = (document.getElementById('q1Role')?.value || '').trim() || '(Chưa nhập — nhờ AI hỏi bổ sung ngắn gọn nếu cần)';
+      const q2 = (document.getElementById('q2Bottleneck')?.value || '').trim() || '(Chưa rõ điểm nghẽn — nhờ AI phân tích quy trình ở Câu 1 để dò đúng cái gai)';
+      const q3 = (document.getElementById('q3Experience')?.value || '').trim() || '(Chưa điền chi tiết kinh nghiệm/thiết bị)';
+      const q4 = (document.getElementById('q4Quality')?.value || '').trim() || '(Đạt ngưỡng thực tế phù hợp với đối tượng ở Câu 1)';
+
+      const budgetSel = document.getElementById('q5BudgetSelect')?.value || '';
+      const budgetCustom = (document.getElementById('q5BudgetCustom')?.value || '').trim();
+      const q5 = budgetSel === 'custom'
+        ? (budgetCustom || 'Ưu tiên giải pháp tối ưu chi phí nhất')
+        : budgetSel;
+
+      return `${HYBRID_V6_PROMPT}
+
+---
+# CONTEXT ĐÃ ĐIỀN SẴN CỦA TÔI (BỎ QUA BƯỚC HỎI STEP 1 — CHẠY THẲNG STEP 2):
+1. Vị thế & Nhu cầu gốc: ${q1}
+2. "Cái gai cần nhổ": ${q2}
+3. Kinh nghiệm & Nền tảng sẵn có: ${q3}
+4. Chuẩn chất lượng: ${q4}
+5. Ngân sách: ${q5}
+
+Hãy bật Tìm kiếm Web (Web Search) và phân tích ngay cho tôi trọn vẹn 4 phần ở STEP 2 bằng tiếng Việt tự nhiên, thực chiến.`;
+    }
+
+    function refreshPrefilledPrompt() {
+      const display = document.getElementById('prefilledPromptDisplay');
+      if (display) {
+        display.textContent = getPrefilledPromptString();
+      }
+    }
+
+    function clearPrefillForm() {
+      ['q1Role', 'q2Bottleneck', 'q3Experience', 'q4Quality', 'q5BudgetCustom'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const selectEl = document.getElementById('q5BudgetSelect');
+      if (selectEl) selectEl.selectedIndex = 2;
+      handleBudgetSelectChange();
+    }
+
+    // Cơ chế Sao Chép Kép (Async Clipboard API + Fallback execCommand cho TikTok In-App WebView)
+    let toastTimeout = null;
+    const buttonResetTimers = {};
+
+    async function copyPromptText(mode, triggerBtnId) {
+      const content = mode === 'prefill' ? getPrefilledPromptString() : HYBRID_V6_PROMPT;
+      let success = false;
+
+      // Lớp 1: Clipboard API chuẩn
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(content);
+          success = true;
+        } catch (err) {
+          success = false;
+        }
+      }
+
+      // Lớp 2: Fallback textarea ẩn + execCommand('copy') chống kẹt trong trình duyệt nhúng TikTok
+      if (!success) {
+        try {
+          const area = document.getElementById('fallbackCopyTextarea');
+          area.value = content;
+          area.removeAttribute('readonly');
+          area.select();
+          area.setSelectionRange(0, content.length);
+          success = document.execCommand('copy');
+          area.setAttribute('readonly', '');
+          if (window.getSelection) {
+            window.getSelection().removeAllRanges();
+          }
+        } catch (err) {
+          success = false;
+        }
+      }
+
+      // Cập nhật trạng thái nút tạm thời sang màu Xanh Lá
+      const btn = document.getElementById(triggerBtnId);
+      if (btn) {
+        if (!btn.dataset.origHtml) {
+          btn.dataset.origHtml = btn.innerHTML;
+          btn.dataset.origClass = btn.className;
+        }
+
+        if (success) {
+          btn.innerHTML = '<span>✅ Đã chép 100% câu lệnh! Hãy mở AI và dán vào.</span>';
+          btn.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 transition-all shrink-0';
+        } else {
+          btn.innerHTML = '<span>⚠️ Hãy chạm giữ khung câu lệnh bên dưới để Copy</span>';
+        }
+
+        if (buttonResetTimers[triggerBtnId]) {
+          clearTimeout(buttonResetTimers[triggerBtnId]);
+        }
+        buttonResetTimers[triggerBtnId] = setTimeout(function () {
+          btn.innerHTML = btn.dataset.origHtml;
+          btn.className = btn.dataset.origClass;
+        }, 3000);
+      }
+
+      // Hiển thị Toast nổi góc dưới
+      showToast(
+        success
+          ? '✅ Đã chép 100% câu lệnh! Hãy mở AI và dán vào.'
+          : '⚠️ Trình duyệt chặn chép tự động — bạn chạm giữ vào khung chữ để Copy nhé!'
+      );
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('copyToast');
+      const textEl = document.getElementById('copyToastText');
+      if (!toast || !textEl) return;
+
+      textEl.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(function () {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 3200);
+    }
+
+    // Khởi chạy toàn bộ ứng dụng khi DOM sẵn sàng
+    document.addEventListener('DOMContentLoaded', function () {
+      syncConfiguredLinks();
+      initTheme();
+
+      const stdDisplay = document.getElementById('standardPromptDisplay');
+      if (stdDisplay) {
+        stdDisplay.textContent = HYBRID_V6_PROMPT;
+      }
+      refreshPrefilledPrompt();
+      syncTabFromHash();
+
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', toggleTheme);
+      }
+
+      window.addEventListener('hashchange', syncTabFromHash);
+    });
+  </script>
+</body>
+</html>
