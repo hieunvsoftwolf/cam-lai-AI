@@ -924,7 +924,7 @@
           </div>
 
           <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-            AI: <span class="text-amber-600 dark:text-[#FACC15]">&ldquo;Chuyên Gia Hay Bịp?&rdquo;</span> — Kéo Thanh Trượt &amp; Tạo Tool Có Guardrail
+            AI: <span class="text-amber-600 dark:text-[#FACC15]">&ldquo;Chuyên Gia Hay Bịp?&rdquo;</span> — Kéo Thanh Trượt + Câu Lệnh Tạo Tool Tự Bắt Lỗi &amp; Có Phép Thử
           </h2>
 
           <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -936,7 +936,7 @@
               href="#ep3-tool-compiler" onclick="event.preventDefault(); document.getElementById('ep3-tool-compiler').scrollIntoView({behavior: 'smooth', block: 'start'});"
               class="min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-[#FACC15] hover:bg-amber-300 active:scale-[0.99] text-slate-950 shadow-md shadow-amber-500/15 transition-all"
             >
-              <span>⚡ Tạo Tool + Guardrail Cho Riêng Bạn (1 Chạm)</span>
+              <span>⚡ Câu Lệnh Tạo Tool Tự Bắt Lỗi &amp; Có Phép Thử (1 Chạm)</span>
             </a>
             <a
               href="#ep3-spectrum-card" onclick="event.preventDefault(); document.getElementById('ep3-spectrum-card').scrollIntoView({behavior: 'smooth', block: 'start'});"
@@ -987,7 +987,7 @@
                 </svg>
               </div>
               <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 mt-1 font-medium">
-                Code • Guardrail • Chuẩn 100% • 0$ Token lặp lại
+                Code • Tự bắt lỗi • Chuẩn 100% • 0$ Token lặp lại
               </p>
             </div>
           </div>
@@ -1210,7 +1210,7 @@
               <!-- Field 4 -->
               <div class="space-y-1.5">
                 <label for="ep3Guard" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
-                  4) Các lỗi dữ liệu cần Hàng rào Guardrail chặn
+                  4) Các lỗi dữ liệu Tool cần tự bắt &amp; tách riêng
                 </label>
                 <input
                   id="ep3Guard"
@@ -1240,14 +1240,14 @@
           <div class="p-4 sm:p-6 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="text-xs text-slate-600 dark:text-slate-400">
-                Bao gồm: <strong>Chuẩn hóa 80% bảng gốc + Code Tất định + Bảng cách ly lỗi Guardrail + Bộ 5 dòng test &amp; Phép thử đối chiếu file cũ</strong>
+                Bao gồm: <strong>Chuẩn hóa 80% bảng gốc + Code Tất định + Bảng tự bắt &amp; tách riêng dòng lỗi + Bộ 5 dòng test &amp; Phép thử đối chiếu file cũ</strong>
               </div>
               <button
                 type="button"
-                onclick="copyToClipboard(getCompiledEp3Prompt(), 'btnCopyEp3Label', '📋 Sao chép Prompt Tạo Tool + Guardrail')"
+                onclick="copyToClipboard(getCompiledEp3Prompt(), 'btnCopyEp3Label', '📋 Sao chép Câu lệnh tạo Tool tự bắt lỗi & có Phép thử')"
                 class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-[#FACC15] hover:bg-amber-300 active:scale-[0.99] text-slate-950 shadow-lg shadow-amber-500/20 transition-all shrink-0"
               >
-                <span id="btnCopyEp3Label">📋 Sao chép Prompt Tạo Tool + Guardrail</span>
+                <span id="btnCopyEp3Label">📋 Sao chép Câu lệnh tạo Tool tự bắt lỗi &amp; có Phép thử</span>
               </button>
             </div>
 
@@ -1833,11 +1833,11 @@ Respond in Vietnamese with all 4 complete sections:
           cardClass: 'border-[#10B981] bg-emerald-50/60 dark:border-[#10B981]/70 dark:bg-emerald-950/20',
           tokenPill: 'Chuẩn 100% • 0$ Token các tuần sau',
           tokenClass: 'bg-[#10B981] text-slate-950',
-          headline: 'Điểm Ngọt Cầm Lái AI: AI Viết/Sửa Tool -> Code + Guardrail Vận Hành',
-          summary: 'Chuẩn hóa Excel gốc giải quyết 80% lộn xộn -> Dùng 15% Ngữ nghĩa nhờ AI viết và tinh chỉnh nhanh cái Tool riêng theo ý mình -> Giao 85% cho Code Tất định tính chuẩn 100% + Hàng rào Guardrail chặn đứng file thiếu cột / gãy công thức (#REF!, #VALUE!) + Phép thử đối chiếu trên file cũ đã biết đáp án.',
+          headline: 'Điểm Ngọt Cầm Lái AI: AI Viết/Sửa Tool -> Code Tự Bắt Lỗi & Có Phép Thử',
+          summary: 'Chuẩn hóa Excel gốc giải quyết 80% lộn xộn -> Dùng 15% Ngữ nghĩa nhờ AI viết và tinh chỉnh nhanh cái Tool riêng theo ý mình -> Giao 85% cho Code Tất định tính chuẩn 100% + Tool tự bắt lỗi chặn đứng file thiếu cột / gãy công thức (#REF!, #VALUE!) + Phép thử đối chiếu trên file cũ đã biết đáp án.',
           points: [
             '✓ File nặng hay nhiều công thức cỡ nào cũng cộng chuẩn 100%, 0 tốn lại Token',
-            '✓ Guardrail tách riêng dòng lỗi (#REF!, thiếu cột, chữ "500k") ra bảng cảnh báo',
+            '✓ Tool tự bắt lỗi, tách riêng dòng lỗi (#REF!, thiếu cột, chữ "500k") ra bảng cảnh báo',
             '✓ Đổi quy trình là nhờ AI sửa lại Tool trong 30 giây, không phụ thuộc ai'
           ]
         };
