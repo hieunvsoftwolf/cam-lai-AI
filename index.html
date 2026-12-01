@@ -38,6 +38,55 @@
       }
     };
   </script>
+  <style>
+    /* Tập 03: thanh trượt Ngữ nghĩa <-> Tất định */
+    input[type="range"].camlai-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #38BDF8 0%, #38BDF8 50%, #FACC15 100%);
+      outline: none;
+      cursor: pointer;
+      transition: box-shadow 0.2s ease;
+    }
+    input[type="range"].camlai-slider:focus {
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+    }
+    input[type="range"].camlai-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #090D16;
+      border: 4px solid #FACC15;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(56, 189, 248, 0.35);
+      cursor: grab;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    html:not(.dark) input[type="range"].camlai-slider::-webkit-slider-thumb {
+      background: #FFFFFF;
+    }
+    input[type="range"].camlai-slider::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.12);
+    }
+    input[type="range"].camlai-slider::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: #090D16;
+      border: 4px solid #FACC15;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+    html:not(.dark) input[type="range"].camlai-slider::-moz-range-thumb {
+      background: #FFFFFF;
+    }
+  </style>
 </head>
 
 <body class="bg-slate-50 text-slate-900 dark:bg-[#090D16] dark:text-[#F8FAFC] font-sans antialiased selection:bg-[#2563EB] selection:text-white transition-colors duration-200 min-h-screen flex flex-col overflow-x-hidden">
@@ -851,79 +900,405 @@
           onclick="activateEpisodeTab('tap-3', true)"
           class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 dark:bg-[#162032] text-white dark:text-[#38BDF8] border border-slate-800 dark:border-[#38BDF8]/40 hover:opacity-90 transition-all"
         >
-          <span>Xem trước Tập 03 &rarr;</span>
+          <span>Xem Tập 03 &rarr;</span>
         </button>
       </div>
 
     </section>
 
     <!-- =======================================================
-         PANEL 3 — TẬP 03: TRỊ TẬT "CHUYÊN GIA HAY BỊP" & ROADMAP
+         PANEL 3 — TẬP 03: AI "CHUYÊN GIA HAY BỊP?" — NGỮ NGHĨA VS. TẤT ĐỊNH & TẠO TOOL CÓ GUARDRAIL
          ======================================================= -->
-    <section id="panel-tap-3" class="hidden space-y-6" aria-labelledby="nav-tap-3">
+    <section id="panel-tap-3" class="hidden space-y-9" aria-labelledby="nav-tap-3">
 
-      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-7">
+      <!-- Hero Banner Tab 03 -->
+      <div class="relative rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#FACC15]/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#38BDF8]/10 blur-3xl"></div>
 
-        <!-- Headline -->
-        <div class="space-y-2 border-b border-slate-200 dark:border-[#1E293B] pb-5">
-          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#F59E0B]">
-            <span>TẬP 03 • PREVIEW &amp; PHÂN VAI CẦM LÁI</span>
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-950 dark:bg-[#162033] dark:text-[#FACC15] border border-amber-300/80 dark:border-amber-400/30">
+            <span>TẬP 03 • NGỮ NGHĨA VS. TẤT ĐỊNH</span>
+            <span class="opacity-50">|</span>
+            <span>MỚI LÊN SÓNG</span>
           </div>
-          <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC] leading-snug">
-            Đừng Bảo AI Tính Số Liệu Trực Tiếp — Hãy Bắt AI Viết Code Tạo Tool Kèm Phép Thử
+
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            AI: <span class="text-amber-600 dark:text-[#FACC15]">&ldquo;Chuyên Gia Hay Bịp?&rdquo;</span> — Kéo Thanh Trượt &amp; Tạo Tool Có Guardrail
           </h2>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            Giải mã gốc rễ bệnh ảo giác (Hallucination) của mô hình ngôn ngữ lớn và nguyên tắc kiểm chứng độ chính xác 100% trong vận hành doanh nghiệp.
-          </p>
-        </div>
 
-        <!-- Case Study Đà Nẵng -->
-        <div class="rounded-2xl p-5 sm:p-6 bg-slate-50 dark:bg-[#162032] border border-slate-200 dark:border-[#1E293B] space-y-3">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-xs font-bold bg-blue-100 text-blue-800 dark:bg-[#2563EB]/20 dark:text-[#38BDF8]">
-            📍 Case Study Thực Chiến: Chuỗi Nhà Hàng Tại Đà Nẵng
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Hỏi chuyện trên mạng thì trả lời mượt rồi quay xe <em>&ldquo;Xin lỗi, bạn nói đúng, tôi đã trích nhầm!&rdquo;</em>; còn quăng tập tài liệu Excel lớn chằng chịt công thức (hoặc chạy trên bản miễn phí / model cũ) thì dễ dính <strong>lỗi sai ngầm cực khó thấy</strong>. Cách cầm lái từ gốc là điều phối đúng thanh trượt <strong class="text-[#0284C7] dark:text-[#38BDF8]">Semantic (Ngữ nghĩa)</strong> &harr; <strong class="text-amber-600 dark:text-[#FACC15]">Deterministic (Tất định)</strong> dưới đây.
+          </p>
+
+          <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a
+              href="#ep3-tool-compiler" onclick="event.preventDefault(); document.getElementById('ep3-tool-compiler').scrollIntoView({behavior: 'smooth', block: 'start'});"
+              class="min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-[#FACC15] hover:bg-amber-300 active:scale-[0.99] text-slate-950 shadow-md shadow-amber-500/15 transition-all"
+            >
+              <span>⚡ Tạo Tool + Guardrail Cho Riêng Bạn (1 Chạm)</span>
+            </a>
+            <a
+              href="#ep3-spectrum-card" onclick="event.preventDefault(); document.getElementById('ep3-spectrum-card').scrollIntoView({behavior: 'smooth', block: 'start'});"
+              class="min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-[#162033] dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1E293B] transition-all"
+            >
+              <span>🎚️ Kéo Thử Thanh Trượt Ngữ Nghĩa – Tất Định</span>
+            </a>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-            Câu chuyện hướng dẫn em ruột của Hiếu hiện đang quản lý một chuỗi nhà hàng lớn tại Đà Nẵng: trước đây mỗi tuần đều phải kéo dữ liệu từ Google Sheets về, mở nhiều file Excel copy qua lại hoàn toàn bằng tay rất cực nhọc và dễ nhầm dòng. Thay vì ném file số liệu vào khung chat bảo AI tính tổng trực tiếp (rất dễ dính sai số ngẫu nhiên), giải pháp thực chiến là <strong>dùng AI viết Code tạo ra một cái Tool gom dữ liệu &amp; vẽ biểu đồ tự động kèm phép thử đối chiếu</strong> — biến công việc hàng giờ thành vài giây chính xác 100%.
-          </p>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           1. INTERACTIVE MOTION-READY SLIDER (SEMANTIC 0% <-> DETERMINISTIC 100%)
+           ===================================================== -->
+      <div id="ep3-spectrum-card" class="scroll-mt-28 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">PHẦN 01 • THANH ĐIỀU PHỐI &ldquo;CẦM LÁI AI&rdquo;</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+              Thanh Trượt Tương Tác: Semantic (0%) &harr; Deterministic (100%)
+            </h2>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Kéo con chạy hoặc chạm nhanh 5 mốc thực chiến</span>
         </div>
 
-        <!-- Comparison Matrix (Phân Vai Cầm Lái) -->
-        <div class="space-y-3">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Ma Trận Phân Vai Cầm Lái Rạch Ròi
-          </h3>
+        <div class="rounded-2xl p-5 sm:p-7 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-6">
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Left: Hỏi AI trực tiếp -->
-            <div class="rounded-xl p-5 bg-blue-50/60 dark:bg-[#090D16] border border-blue-200 dark:border-[#2563EB]/40 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold uppercase text-[#2563EB] dark:text-[#38BDF8]">Nhóm 1 • Sáng tạo &amp; Phản biện</span>
-                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#2563EB] text-white">Hỏi AI Trực Tiếp</span>
+          <!-- Dual-Pole Visual Header -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-xl p-3.5 bg-sky-50/80 dark:bg-[#162033] border border-sky-200 dark:border-[#38BDF8]/30">
+              <div class="flex items-center gap-2 font-extrabold text-xs sm:text-sm text-[#0284C7] dark:text-[#38BDF8]">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12c2.5-4 5.5-4 8 0s5.5 4 8 0M3 17c2.5-4 5.5-4 8 0s5.5 4 8 0" />
+                </svg>
+                <span>SEMANTIC (NGỮ NGHĨA)</span>
               </div>
-              <h4 class="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
-                Sáng tạo, Suy luận, Phản biện ý tưởng
-              </h4>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Dùng khung chat trực tiếp khi cần lên dàn ý kịch bản, nháp thông điệp, tóm tắt tài liệu hoặc đóng vai người phản biện chỉ ra góc khuất kế hoạch — nơi tính linh hoạt ngôn ngữ phát huy tối đa sức mạnh.
+              <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 mt-1 font-medium">
+                Hiểu ý • Tra cứu • Sáng tạo linh hoạt • Xác suất
               </p>
             </div>
 
-            <!-- Right: Bắt AI viết Code tạo Tool -->
-            <div class="rounded-xl p-5 bg-emerald-50/60 dark:bg-[#090D16] border border-emerald-200 dark:border-emerald-500/40 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold uppercase text-emerald-700 dark:text-emerald-400">Nhóm 2 • Số liệu &amp; Lặp lại</span>
-                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-600 text-white">Viết Code Tạo Tool</span>
+            <div class="rounded-xl p-3.5 bg-amber-50/80 dark:bg-[#162033] border border-amber-200 dark:border-[#FACC15]/30 sm:text-right">
+              <div class="flex items-center sm:justify-end gap-2 font-extrabold text-xs sm:text-sm text-amber-700 dark:text-[#FACC15]">
+                <span>DETERMINISTIC (TẤT ĐỊNH)</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
               </div>
-              <h4 class="text-base font-bold text-slate-900 dark:text-[#F8FAFC]">
-                Số liệu, Báo cáo lặp lại, Cần chính xác tuyệt đối
-              </h4>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Bắt AI viết Code tạo ra Tool (<strong>Script / Macro / App nhỏ</strong>) có <strong>Phép thử kiểm chứng (Test Cases)</strong> — vì hỏi trực tiếp là xác suất hên xui, còn code đã kiểm tra chạy đúng thì trăm lần sau vẫn đúng 100%.
+              <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 mt-1 font-medium">
+                Code • Guardrail • Chuẩn 100% • 0$ Token lặp lại
               </p>
             </div>
           </div>
+
+          <!-- 5 Clickable Preset Scenario Buttons -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <button
+              type="button"
+              id="presetBtn-0"
+              onclick="selectSliderPreset(0)"
+              class="min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all text-left sm:text-center"
+            >
+              <span class="block font-mono">0%</span>
+              <span class="block truncate">Bẫy Hỏi Chay</span>
+            </button>
+
+            <button
+              type="button"
+              id="presetBtn-20"
+              onclick="selectSliderPreset(20)"
+              class="min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all text-left sm:text-center"
+            >
+              <span class="block font-mono">20%</span>
+              <span class="block truncate">Phản Biện &amp; Ý Tưởng</span>
+            </button>
+
+            <button
+              type="button"
+              id="presetBtn-50"
+              onclick="selectSliderPreset(50)"
+              class="min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all text-left sm:text-center"
+            >
+              <span class="block font-mono">50%</span>
+              <span class="block truncate">Tra Cứu Kiểm Chứng</span>
+            </button>
+
+            <button
+              type="button"
+              id="presetBtn-85"
+              onclick="selectSliderPreset(85)"
+              class="min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold border transition-all text-left sm:text-center"
+            >
+              <span class="block font-mono">⭐ 85% (Khuyên dùng)</span>
+              <span class="block truncate">Nhà Hàng Đà Nẵng</span>
+            </button>
+
+            <button
+              type="button"
+              id="presetBtn-100"
+              onclick="selectSliderPreset(100)"
+              class="col-span-2 sm:col-span-1 min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all text-center"
+            >
+              <span class="block font-mono">100%</span>
+              <span class="block truncate">Bẫy Template Cứng</span>
+            </button>
+          </div>
+
+          <!-- Smooth Interactive Range Slider + Live Readout -->
+          <div class="space-y-3 pt-1">
+            <div class="py-1">
+              <input
+                id="semanticDetSlider"
+                type="range"
+                min="0"
+                max="100"
+                value="85"
+                oninput="updateSpectrumUI(this.value)"
+                aria-label="Thanh trượt điều phối tỉ lệ Ngữ nghĩa và Tất định"
+                class="camlai-slider"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold">
+              <span id="liveSemPct" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 dark:bg-[#162033] dark:text-[#38BDF8]">
+                15% Ngữ nghĩa
+              </span>
+
+              <span id="liveStatusBadge" class="px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold">
+                ⭐ ĐIỂM NGỌT CẦM LÁI AI
+              </span>
+
+              <span id="liveDetPct" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 dark:bg-[#162033] dark:text-[#FACC15]">
+                85% Tất định
+              </span>
+            </div>
+          </div>
+
+          <!-- 3-Point Live Diagnostic Card -->
+          <div id="liveDiagnosticCard" class="rounded-2xl p-5 border-2 transition-all duration-200 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 id="diagHeadline" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white"></h3>
+              <span id="diagTokenPill" class="self-start sm:self-auto px-2.5 py-1 rounded-md font-mono text-[11px] font-bold shrink-0"></span>
+            </div>
+
+            <p id="diagSummary" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+
+            <div id="diagPointsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           2. CLARITY CARD: BẢN MIỄN PHÍ (0Đ) VS. TRẢ PHÍ & BẢO MẬT SỐ LIỆU
+           ===================================================== -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#10B981]">PHẦN 02 • MINH BẠCH CHI PHÍ &amp; AN TOÀN DỮ LIỆU</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+            Bản Miễn Phí (0đ) Làm Được Tới Đâu &amp; Nguyên Tắc Không Lộ Số Liệu Mật
+          </h2>
         </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Free 0đ Tier -->
+          <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#111827] border-2 border-[#10B981]/50 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#10B981] text-slate-950 font-mono text-xs font-extrabold">
+                BẢN 0Đ MIỄN PHÍ • ĐẠT 80%–85% NHU CẦU
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              Gemini Free / Google AI Studio, ChatGPT Free (bật Think), DeepSeek
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Xử lý <strong>trọn vẹn 80%–85%</strong> nhu cầu tạo <em>Google Apps Script</em> (nút bấm trên Sheets) và xuất file <code>.html</code> Offline chạy ngay trên trình duyệt Chrome/Edge (~350 dòng code) mà <strong>không tốn 1 đồng phí</strong>.
+            </p>
+          </div>
+
+          <!-- Paid $20 Tier -->
+          <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-3 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-[#162033] text-[#FACC15] border border-[#FACC15]/30 font-mono text-xs font-bold">
+                BẢN TRẢ PHÍ ($20/THÁNG) • KHI MỞ RỘNG LỚN
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              Claude Pro / Claude Code, ChatGPT Plus
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Chỉ thực sự cần khi doanh nghiệp xây hệ thống lớn nhiều file (<code>&gt;500</code> dòng code) hoặc cần nối API tự động liên tục giữa <strong>CRM – POS – Nhóm chat</strong> qua nhiều vòng tinh chỉnh sâu.
+            </p>
+          </div>
+        </div>
+
+        <!-- Security Callout Banner -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-emerald-50 dark:bg-[#162033] border border-emerald-300 dark:border-[#10B981]/40 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-[#10B981]/20 text-emerald-700 dark:text-[#10B981] flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+            <strong class="text-emerald-800 dark:text-[#10B981]">Nguyên tắc Bảo mật Số liệu Doanh nghiệp:</strong> Tuyệt đối <strong>không cần tải file doanh thu / khách hàng mật</strong> lên khung chat AI — bạn chỉ cần khai báo <strong>tên các cột và quy tắc tính</strong> ở khung Điền Nhanh bên dưới để AI xuất Tool về chạy cục bộ 100% trên máy của bạn!
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           3. INTERACTIVE SPEC-TO-TOOL COMPILER + PROMPT HYBRID V6
+           ===================================================== -->
+      <div id="ep3-tool-compiler" class="scroll-mt-28 space-y-4">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-[#FACC15]">PHẦN 03 • SPEC-TO-TOOL COMPILER (KHÔNG CẦN BIẾT LẬP TRÌNH)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            ⚡ Điền Nhanh Bài Toán Tạo Tool (Chạy 1 lượt trên bản Free — Bảo mật 100%)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Điền 4 ô dưới đây để ghép thẳng thông số vào Prompt chạy 1 lượt duy nhất, <strong>hoặc để trống</strong> nếu muốn sao chép câu lệnh để AI chủ động hỏi ngược bạn từng bước.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-md overflow-hidden">
+          <!-- 4-Field Builder Form -->
+          <div class="p-4 sm:p-6 bg-slate-50/70 dark:bg-[#162033]/60 border-b border-slate-200 dark:border-[#1E293B] space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Field 1 -->
+              <div class="md:col-span-2 space-y-1.5">
+                <label for="ep3Env" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  1) Môi trường chạy Tool (Zero-Setup — Không cần cài phần mềm phức tạp)
+                </label>
+                <select
+                  id="ep3Env"
+                  onchange="refreshEp3PromptView()"
+                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#FACC15]"
+                >
+                  <option value="File .html chạy Offline trên trình duyệt (Kéo thả Excel — Bảo mật 100% trên máy)">File .html chạy Offline trên trình duyệt (Kéo thả Excel — Bảo mật 100% trên máy)</option>
+                  <option value="Google Apps Script (Tạo nút bấm ngay trên menu Google Sheets)">Google Apps Script (Tạo nút bấm ngay trên menu Google Sheets)</option>
+                  <option value="Python / VBA Macro trên máy tính">Python / VBA Macro trên máy tính</option>
+                </select>
+              </div>
+
+              <!-- Field 2 -->
+              <div class="md:col-span-2 space-y-1.5">
+                <label for="ep3Cols" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  2) Cấu trúc file &amp; Tên các cột đầu vào (Không tải file thật)
+                </label>
+                <input
+                  id="ep3Cols"
+                  type="text"
+                  oninput="refreshEp3PromptView()"
+                  placeholder="VD: Sheet DoanhThu có cột: Ngày, Chi nhánh, Mã món, Số lượng, Đơn giá, Chiết khấu, Thành tiền (có công thức)..."
+                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#FACC15]"
+                />
+              </div>
+
+              <!-- Field 3 -->
+              <div class="space-y-1.5">
+                <label for="ep3Out" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  3) Báo cáo / Biểu đồ đầu ra mong muốn
+                </label>
+                <input
+                  id="ep3Out"
+                  type="text"
+                  oninput="refreshEp3PromptView()"
+                  placeholder="VD: Gộp 4 file chi nhánh thành 1 bảng tổng hợp tuần + Biểu đồ cột doanh thu theo chi nhánh, xuất lại file Excel sạch"
+                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#FACC15]"
+                />
+              </div>
+
+              <!-- Field 4 -->
+              <div class="space-y-1.5">
+                <label for="ep3Guard" class="block text-xs font-bold text-slate-800 dark:text-slate-200">
+                  4) Các lỗi dữ liệu cần Hàng rào Guardrail chặn
+                </label>
+                <input
+                  id="ep3Guard"
+                  type="text"
+                  oninput="refreshEp3PromptView()"
+                  placeholder="VD: Thiếu cột bắt buộc, lỗi công thức #REF!/#VALUE!/#N/A, nhân viên gõ chữ '500k' vào ô số, trùng dòng, số âm vô lý"
+                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-[#090D16] border border-slate-300 dark:border-[#1E293B] text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#FACC15]"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span id="ep3ModeBadge" class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold bg-sky-100 text-sky-900 dark:bg-[#090D16] dark:text-[#38BDF8] border border-sky-200 dark:border-[#1E293B]">
+                CHẾ ĐỘ HIỆN TẠI: PROMPT HỎI NGƯỢC NGUYÊN BẢN (CHƯA ĐIỀN FORM)
+              </span>
+              <button
+                type="button"
+                onclick="clearEp3Form()"
+                class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-300 dark:border-[#1E293B] transition-colors"
+              >
+                Làm trống 3 ô chữ (Về Hỏi Ngược)
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Prompt Preview & Primary 1-Tap Copy -->
+          <div class="p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs text-slate-600 dark:text-slate-400">
+                Bao gồm: <strong>Chuẩn hóa 80% bảng gốc + Code Tất định + Bảng cách ly lỗi Guardrail + Bộ 5 dòng test &amp; Phép thử đối chiếu file cũ</strong>
+              </div>
+              <button
+                type="button"
+                onclick="copyToClipboard(getCompiledEp3Prompt(), 'btnCopyEp3Label', '📋 Sao chép Prompt Tạo Tool + Guardrail')"
+                class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold bg-[#FACC15] hover:bg-amber-300 active:scale-[0.99] text-slate-950 shadow-lg shadow-amber-500/20 transition-all shrink-0"
+              >
+                <span id="btnCopyEp3Label">📋 Sao chép Prompt Tạo Tool + Guardrail</span>
+              </button>
+            </div>
+
+            <div class="rounded-xl bg-[#090D16] border border-[#1E293B] p-4 sm:p-5 max-h-[400px] overflow-y-auto">
+              <pre id="ep3PromptViewer" class="font-mono text-xs sm:text-[13px] leading-relaxed text-slate-200 whitespace-pre-wrap break-words select-all"></pre>
+            </div>
+
+            <!-- Quick Platform Launchers -->
+            <div class="flex items-center flex-wrap gap-2 pt-1">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1">Dán chạy ngay trên:</span>
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-[#162033] dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1E293B]">Gemini (0đ mượt) ↗</a>
+              <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-[#162033] dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1E293B]">ChatGPT ↗</a>
+              <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-[#162033] dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1E293B]">Claude ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           4. UPDATED BONUS BOX — PHƯƠNG ÁN 1 WORD-FOR-WORD
+           ===================================================== -->
+      <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#162033] border-2 border-sky-300/80 dark:border-[#38BDF8]/40 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-[#38BDF8]">
+              🔍 Mẹo Phụ Trợ Đầu Ngữ Nghĩa: Chống "Trích Nhầm / Suy Diễn Ẩu"
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              Mẹo giảm lỗi 'trích nhầm / suy diễn ẩu' khi tra cứu Web (Nhớ bật chế độ Tìm kiếm mạng): Dán kèm đoạn này vào cuối câu hỏi để yêu cầu AI trích nguyên văn câu gốc kèm link — giúp bạn bấm vào đối chiếu thật giả trong 5 giây thay vì tin bản tóm tắt mượt tai.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="copyToClipboard(VERBATIM_SEARCH_GUARDRAIL, 'btnCopySearchRuleLabel', 'Sao chép Quy Tắc Kiểm Chứng Nguồn')"
+            class="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#38BDF8] hover:bg-sky-300 active:scale-[0.99] text-slate-950 shadow-sm transition-all shrink-0"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="btnCopySearchRuleLabel">Sao chép Quy Tắc Kiểm Chứng Nguồn</span>
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-[#090D16] border border-[#1E293B] p-4">
+          <pre id="verbatimRuleViewer" class="font-mono text-xs sm:text-[13px] leading-relaxed text-sky-100 whitespace-pre-wrap break-words select-all"></pre>
+        </div>
+      </div>
+
+      <!-- Lộ trình các tập tiếp theo (giữ từ bản cũ) -->
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] shadow-sm">
         <!-- Upcoming Episodes Roadmap (Tập 04 – Tập 06 Preview List) -->
         <div class="space-y-3 pt-2">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -962,30 +1337,8 @@
             </div>
           </div>
         </div>
-
-        <!-- CTA Box -->
-        <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#162032] via-slate-900 to-[#162032] text-white border border-[#38BDF8]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="text-sm sm:text-base font-extrabold text-[#F8FAFC]">
-              Đừng bỏ lỡ bộ Checklist &amp; Prompt tạo Tool kiểm chứng số liệu ở Tập 03!
-            </div>
-            <p class="text-xs text-slate-300">
-              Bấm theo dõi kênh ngay để nhận thông báo khi video câu chuyện chuỗi nhà hàng Đà Nẵng lên sóng.
-            </p>
-          </div>
-
-          <a
-            href="https://www.tiktok.com/@cng150296"
-            data-tiktok-link="true"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#F59E0B] hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-all"
-          >
-            <span>🔔 Follow Kênh TikTok Cầm Lái AI để nhận tài liệu Tập 03</span>
-          </a>
-        </div>
-
       </div>
+
     </section>
 
   </main>
@@ -1373,6 +1726,267 @@ Hãy bật Tìm kiếm Web (Web Search) và phân tích ngay cho tôi trọn v�
       }, 3200);
     }
 
+    // =========================================================
+    // TẬP 03 — PROMPT, THANH TRƯỢT & SPEC-TO-TOOL COMPILER
+    // =========================================================
+    const EP3_SPEC_TO_TOOL_PROMPT = `# ROLE
+You are a First-Principles Deterministic Tool & Guardrail Compiler ("Cầm Lái AI — Tập 03"). Your mission is to help non-programmers eliminate LLM hidden calculation errors on large/multi-formula spreadsheets and repetitive workflows by compiling their spec into a reusable, 100% deterministic zero-setup tool equipped with strict Guardrails and a Verification Test.
+
+# STRICT RULES
+1. Output 100% natural, everyday Vietnamese in every turn (explain technical terms simply for non-IT users).
+2. Data Confidentiality First: Explicitly remind the user NEVER to upload confidential business/customer spreadsheets; work strictly from column names, sample headers, and business logic.
+3. Zero-Setup Execution (Optimized for FREE AI tiers ~350 lines):
+   - Default Option A: Single-file Offline HTML application (.html loading SheetJS/Chart.js via CDN) running 100% locally in Chrome/Edge via drag-and-drop Excel (.xlsx/.csv) with clean Excel export.
+   - Default Option B: Single-file Google Apps Script creating a 1-click custom menu directly inside Google Sheets.
+4. Deterministic Math + Strict Guardrail Quarantine (NO SILENT GUESSING):
+   - All aggregations, joins, and formulas MUST be executed by deterministic code.
+   - Build a mandatory Guardrail validation layer that detects and isolates bad records into a separate "Bảng Cảnh Báo Lỗi Guardrail" (listing exact File/Sheet, Row Number, and Reason) WITHOUT silently coercing or summing corrupted values: missing required columns, broken Excel formula error strings (#REF!, #VALUE!, #N/A, #DIV/0!, #NAME?), text typed inside numeric cells (e.g., "500k"), duplicate keys, accidental grand-total rows, or absurd negative numbers.
+5. Mandatory Synthetic Test & Ground-Truth Verification Protocol:
+   - Generate a 5-row synthetic sample dataset (with 4 valid rows + 1 intentional dirty row to prove the Guardrail blocks and flags it) along with the exact expected output numbers.
+   - Provide a clear step-by-step Vietnamese checklist instructing the user to run a Verification Test ("Tổng đầu vào == Tổng đầu ra") on 1 historical file whose exact correct answer they already know before trusting the tool weekly.
+
+# STEP 1 — ASK 4 COMPACT QUESTIONS FIRST (IF NOT PRE-FILLED)
+If the user has not provided their workflow details below, output ONLY these 4 questions in Vietnamese and wait:
+"Để mình đóng gói cho bạn một cái Tool tính chuẩn 100% kèm Hàng rào Guardrail chặn lỗi ngầm (bạn KHÔNG cần biết lập trình và tuyệt đối KHÔNG cần tải file dữ liệu mật lên đây), bạn cho mình biết gọn 4 thông tin nhé:
+1. Môi trường chạy Tool tiện nhất: Bạn muốn xuất thành [File .html chạy Offline trên trình duyệt — kéo thả Excel bảo mật 100% trên máy], [Google Apps Script tạo nút bấm trên menu Google Sheets], hay [Python / VBA Macro]?
+2. Cấu trúc file & Tên các cột đầu vào: Bạn thường gộp mấy file/sheet và tên chính xác các cột là gì (VD: Ngày, Chi nhánh, Mã món, Số lượng, Đơn giá, Chiết khấu, Thành tiền...)?
+3. Báo cáo / Biểu đồ đầu ra: Bạn cần gộp, lọc hay tính công thức gì, vẽ biểu đồ nào và có cần xuất lại ra file Excel sạch không?
+4. Các lỗi dữ liệu cần Guardrail chặn đứng: Thực tế chỗ bạn hay vướng lỗi nhập liệu/công thức nào nhất (thiếu cột, lỗi #REF!/#VALUE!/#N/A, gõ chữ '500k' vào ô số, trùng dòng, lẫn dòng Tổng cộng cuối bảng, số âm vô lý)?"
+
+# STEP 2 — COMPILE COMPLETE SOLUTION IN 4 PARTS (ONCE DETAILS ARE PROVIDED)
+Respond in Vietnamese with all 4 complete sections:
+- Phần 1 — Chuẩn hóa 80% Bảng Gốc: 3 gạch đầu dòng ngắn giúp dọn sạch cấu trúc bảng mẫu Excel/Sheets đầu vào trước khi đưa vào Tool.
+- Phần 2 — Danh sách Chốt chặn Guardrail đã tích hợp: Nêu rõ từng quy tắc kiểm tra tự động và cách Tool tách riêng dòng lỗi ra bảng cảnh báo thay vì cộng liều.
+- Phần 3 — Mã nguồn Tool Hoàn Chỉnh 100% & Hướng dẫn bấm chuột trong 60 giây: Cung cấp trọn vẹn mã nguồn trong 1 khối duy nhất (tuyệt đối không viết tắt "// ... phần còn lại") kèm hướng dẫn lưu & mở dùng ngay cho người không biết code.
+- Phần 4 — Bộ 5 Dòng Test Guardrail & Phép Thử Đối Chiếu File Cũ: Đưa sẵn bảng mẫu 5 dòng (gài 1 dòng lỗi) + đáp án chuẩn, và hướng dẫn đối chiếu "Tổng đầu vào == Tổng đầu ra" trên 1 file số liệu tuần cũ đã biết trước kết quả đúng.`;
+
+    // STRICT WORD-FOR-WORD BONUS SNIPPET (PHƯƠNG ÁN 1)
+    const VERBATIM_SEARCH_GUARDRAIL = `[QUY TẮC KIỂM CHỨNG NGUỒN TRA CỨU]:
+1. Bắt buộc dùng công cụ Tìm kiếm Web; tuyệt đối không tự đoán URL từ trí nhớ huấn luyện.
+2. Với mỗi số liệu/nhận định quan trọng, phải trích NGUYÊN VĂN câu gốc trong ngoặc kép ("...") kèm tên bài viết, ngày đăng và đường link trực tiếp ngay bên cạnh để tôi tự đối chiếu.
+3. Tách bạch rõ đâu là [Thông tin ghi trực tiếp trong nguồn] và đâu là [Suy luận của AI]. Nếu nguồn tìm được không nêu rõ đáp án, hãy báo thẳng "Nguồn hiện tại chưa nêu rõ căn cứ này" thay vì tự suy diễn nối ý cho mượt.`;
+
+    const PRESET_POINTS = [0, 20, 50, 85, 100];
+
+    function getSpectrumConfig(rawVal) {
+      const v = Number(rawVal);
+
+      if (v <= 10) {
+        return {
+          nearestPreset: 0,
+          badgeText: '⚠ BẪY HỎI CHAY 100% NGỮ NGHĨA',
+          badgeClass: 'bg-rose-100 text-rose-900 border border-rose-300 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-700/70',
+          cardClass: 'border-rose-400/70 bg-rose-50/60 dark:border-rose-500/50 dark:bg-rose-950/20',
+          tokenPill: 'Tốn Token lặp lại • Dễ sai ngầm',
+          tokenClass: 'bg-rose-600 text-white',
+          headline: 'Bẫy Hỏi Chay 100%: "Xin lỗi, tôi trích nhầm!" & Sai số ngầm',
+          summary: 'Tra cứu web thiếu ràng buộc rất dễ gặp cảnh AI trả lời mượt rồi quay xe "Xin lỗi, tôi trích nhầm!". Khi quăng file Excel lớn đa công thức nối nhiều sheet hoặc dùng model cũ / bản Free vào khung chat, AI dễ bị cắt ngữ cảnh gây lệch số hoặc sai ngầm công thức cực khó thấy bằng mắt thường.',
+          points: [
+            '❌ Tra cứu thiếu kiểm chứng: Dễ ghép râu ông nọ cắm cằm bà kia',
+            '❌ File Excel lớn nhiều công thức: Cắt ngữ cảnh, nhảy số sai ngầm',
+            '❌ Đốt tiền/lượt Token vô ích mỗi tuần cho cùng một thao tác cũ'
+          ]
+        };
+      }
+
+      if (v <= 35) {
+        return {
+          nearestPreset: 20,
+          badgeText: '💡 VÙNG PHẢN BIỆN & Ý TƯỞNG',
+          badgeClass: 'bg-sky-100 text-sky-900 border border-sky-300 dark:bg-[#162033] dark:text-[#38BDF8] dark:border-[#38BDF8]/40',
+          cardClass: 'border-sky-400/60 bg-sky-50/50 dark:border-[#38BDF8]/45 dark:bg-[#162033]/60',
+          tokenPill: '80% Linh hoạt • 20% Khung cấu trúc',
+          tokenClass: 'bg-[#38BDF8] text-slate-950',
+          headline: 'Phản Biện & Ý Tưởng: Mở rộng góc nhìn trong khung kỷ luật',
+          summary: 'Dùng ~80% Ngữ nghĩa để AI đào sâu góc nhìn sáng tạo, tìm 3 lỗ hổng làm kế hoạch thất bại (Tư duy Đảo ngược) hoặc phác thảo nội dung; kết hợp ~20% khung Tất định khóa chặt đầu vào – đầu ra để câu trả lời đi thẳng trọng tâm không lan man.',
+          points: [
+            '✓ Phát huy tối đa thế mạnh suy luận ngữ cảnh & phản biện của LLM',
+            '✓ Có khung tiêu chí rõ ràng nên đầu ra súc tích, không sáo rỗng',
+            '⚠ Chỉ dùng cho tư duy & nội dung, không dùng để cộng sổ sách lớn'
+          ]
+        };
+      }
+
+      if (v <= 68) {
+        return {
+          nearestPreset: 50,
+          badgeText: '🔍 TRA CỨU CÓ KIỂM CHỨNG NGUỒN',
+          badgeClass: 'bg-blue-100 text-blue-900 border border-blue-300 dark:bg-blue-950/70 dark:text-sky-300 dark:border-sky-600/50',
+          cardClass: 'border-blue-400/60 bg-blue-50/50 dark:border-sky-500/45 dark:bg-[#162033]/70',
+          tokenPill: 'Đối chiếu thật giả trong 5 giây',
+          tokenClass: 'bg-sky-500 text-slate-950',
+          headline: 'Tra Cứu Có Kiểm Chứng: Trích nguyên văn ("...") kèm Link gốc',
+          summary: 'Kết hợp cân bằng: AI tìm kiếm và tóm lược ngữ nghĩa trên diện rộng, nhưng bị khóa bởi Hàng rào mềm buộc trích nguyên văn câu gốc trong ngoặc kép ("...") kèm link bài viết để người cầm lái bấm đối chiếu trong 5 giây và tự báo "Chưa nêu rõ căn cứ" thay vì bịa nối ý.',
+          points: [
+            '✓ Trị tận gốc tật đọc lướt snippet rồi suy diễn quá đà của AI',
+            '✓ Tách bạch rõ [Thông tin trong nguồn] vs. [Suy luận của AI]',
+            '✓ Áp dụng ngay bằng hộp "Quy Tắc Kiểm Chứng Nguồn" cuối trang này'
+          ]
+        };
+      }
+
+      if (v <= 94) {
+        return {
+          nearestPreset: 85,
+          badgeText: '⭐ ĐIỂM NGỌT: NHÀ HÀNG ĐÀ NẴNG (KHUYÊN DÙNG)',
+          badgeClass: 'bg-emerald-100 text-emerald-950 border border-emerald-400 dark:bg-emerald-950/70 dark:text-[#10B981] dark:border-[#10B981]/60',
+          cardClass: 'border-[#10B981] bg-emerald-50/60 dark:border-[#10B981]/70 dark:bg-emerald-950/20',
+          tokenPill: 'Chuẩn 100% • 0$ Token các tuần sau',
+          tokenClass: 'bg-[#10B981] text-slate-950',
+          headline: 'Điểm Ngọt Cầm Lái AI: AI Viết/Sửa Tool -> Code + Guardrail Vận Hành',
+          summary: 'Chuẩn hóa Excel gốc giải quyết 80% lộn xộn -> Dùng 15% Ngữ nghĩa nhờ AI viết và tinh chỉnh nhanh cái Tool riêng theo ý mình -> Giao 85% cho Code Tất định tính chuẩn 100% + Hàng rào Guardrail chặn đứng file thiếu cột / gãy công thức (#REF!, #VALUE!) + Phép thử đối chiếu trên file cũ đã biết đáp án.',
+          points: [
+            '✓ File nặng hay nhiều công thức cỡ nào cũng cộng chuẩn 100%, 0 tốn lại Token',
+            '✓ Guardrail tách riêng dòng lỗi (#REF!, thiếu cột, chữ "500k") ra bảng cảnh báo',
+            '✓ Đổi quy trình là nhờ AI sửa lại Tool trong 30 giây, không phụ thuộc ai'
+          ]
+        };
+      }
+
+      return {
+        nearestPreset: 100,
+        badgeText: '🧱 BẪY TEMPLATE / CODE CỨNG 100%',
+        badgeClass: 'bg-amber-100 text-amber-950 border border-amber-400 dark:bg-amber-950/70 dark:text-[#FACC15] dark:border-[#FACC15]/60',
+        cardClass: 'border-amber-400/80 bg-amber-50/60 dark:border-[#FACC15]/60 dark:bg-amber-950/20',
+        tokenPill: '0$ Token • Nhưng cứng nhắc, dễ gãy',
+        tokenClass: 'bg-[#FACC15] text-slate-950',
+        headline: 'Bẫy Template / Code Đóng Cứng: Thực tế đổi nhẹ là báo ERROR',
+        summary: '70%–80% bộ template mua/tải sẵn không khớp hoàn toàn với dữ liệu thật của bạn. Khi nhốt cứng 100% vào khuôn tĩnh mà bỏ đi phần Ngữ nghĩa linh hoạt của AI, hễ thực tế kinh doanh đổi tên 1 cột hay phát sinh ngoại lệ mới là cả hệ thống gãy vụn báo ERROR, nhân sự lại quay về làm tay.',
+        points: [
+          '⚠ Mất khả năng thích nghi khi biểu mẫu chi nhánh/khách hàng thay đổi',
+          '⚠ Sửa tay trên template của người khác đôi khi lâu hơn làm mới',
+          '💡 Hãy kéo nhẹ lùi về mốc 85% để dùng AI làm "thợ may" chỉnh Tool theo ý bạn'
+        ]
+      };
+    }
+
+    function updateSpectrumUI(val) {
+      const detPct = Math.max(0, Math.min(100, Number(val)));
+      const semPct = 100 - detPct;
+
+      // Dynamic gradient fill synced to slider position
+      const slider = document.getElementById('semanticDetSlider');
+      if (slider) {
+        slider.style.background = `linear-gradient(90deg, #38BDF8 0%, #38BDF8 ${semPct}%, #FACC15 ${semPct}%, #FACC15 100%)`;
+      }
+
+      document.getElementById('liveSemPct').textContent = `${semPct}% Ngữ nghĩa`;
+      document.getElementById('liveDetPct').textContent = `${detPct}% Tất định`;
+
+      const cfg = getSpectrumConfig(detPct);
+
+      const badge = document.getElementById('liveStatusBadge');
+      badge.textContent = cfg.badgeText;
+      badge.className = `px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold ${cfg.badgeClass}`;
+
+      const card = document.getElementById('liveDiagnosticCard');
+      card.className = `rounded-2xl p-5 border-2 transition-all duration-200 space-y-3.5 ${cfg.cardClass}`;
+
+      document.getElementById('diagHeadline').textContent = cfg.headline;
+
+      const tokenPill = document.getElementById('diagTokenPill');
+      tokenPill.textContent = cfg.tokenPill;
+      tokenPill.className = `self-start sm:self-auto px-2.5 py-1 rounded-md font-mono text-[11px] font-bold shrink-0 ${cfg.tokenClass}`;
+
+      document.getElementById('diagSummary').textContent = cfg.summary;
+
+      const grid = document.getElementById('diagPointsGrid');
+      grid.innerHTML = cfg.points.map(function (pt) {
+        return `<div class="rounded-xl p-3 bg-white/90 dark:bg-[#090D16]/90 border border-slate-200/90 dark:border-[#1E293B] text-slate-800 dark:text-slate-200 font-medium leading-relaxed">${pt}</div>`;
+      }).join('');
+
+      // Highlight matching preset chip
+      PRESET_POINTS.forEach(function (p) {
+        const btn = document.getElementById('presetBtn-' + p);
+        if (!btn) return;
+        const isSelected = (cfg.nearestPreset === p && Math.abs(detPct - p) <= 8);
+        if (isSelected) {
+          btn.className = (p === 100 ? 'col-span-2 sm:col-span-1 ' : '') +
+            'min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold border-2 border-[#FACC15] bg-amber-100/90 text-slate-950 dark:bg-[#162033] dark:text-[#FACC15] shadow-sm transition-all text-left sm:text-center';
+        } else {
+          btn.className = (p === 100 ? 'col-span-2 sm:col-span-1 ' : '') +
+            'min-h-[44px] px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold border border-slate-200 dark:border-[#1E293B] bg-slate-50 hover:bg-slate-100 dark:bg-[#090D16] dark:hover:bg-[#162033] text-slate-700 dark:text-slate-300 transition-all text-left sm:text-center';
+        }
+      });
+    }
+
+    function selectSliderPreset(val) {
+      const slider = document.getElementById('semanticDetSlider');
+      if (slider) {
+        slider.value = val;
+        updateSpectrumUI(val);
+      }
+    }
+
+    function getCompiledEp3Prompt() {
+      const env = (document.getElementById('ep3Env')?.value || '').trim();
+      const cols = (document.getElementById('ep3Cols')?.value || '').trim();
+      const out = (document.getElementById('ep3Out')?.value || '').trim();
+      const guard = (document.getElementById('ep3Guard')?.value || '').trim();
+
+      if (!cols && !out && !guard) {
+        return EP3_SPEC_TO_TOOL_PROMPT;
+      }
+
+      return `${EP3_SPEC_TO_TOOL_PROMPT}
+
+---
+# ĐẶC TẢ BÀI TOÁN THỰC TẾ CỦA TÔI (ĐÃ CUNG CẤP ĐỦ 4 THÔNG SỐ — HÃY BỎ QUA STEP 1 VÀ BIÊN DỊCH NGAY TRỌN BỘ TOOL + GUARDRAIL Ở STEP 2):
+1. Môi trường chạy Tool mong muốn: ${env}
+2. Cấu trúc file & Tên các cột đầu vào: ${cols || '(Hãy tạo cấu trúc cột mẫu sát bài toán và cho phép ánh xạ cột linh hoạt)'}
+3. Báo cáo / Biểu đồ đầu ra mong muốn: ${out || '(Tổng hợp số liệu chính xác, vẽ biểu đồ trực quan và cho phép tải file Excel sạch về máy)'}
+4. Các lỗi dữ liệu cần Hàng rào Guardrail chặn đứng & tách riêng: ${guard || 'Thiếu cột bắt buộc, lỗi công thức #REF!/#VALUE!/#N/A/#DIV/0!, nhân viên gõ chữ kiểu "500k" vào ô số, trùng dòng, lẫn dòng Tổng cộng cuối bảng, số âm vô lý'}`;
+    }
+
+    function refreshEp3PromptView() {
+      const viewer = document.getElementById('ep3PromptViewer');
+      const badge = document.getElementById('ep3ModeBadge');
+      const compiled = getCompiledEp3Prompt();
+      if (viewer) viewer.textContent = compiled;
+      if (badge) {
+        const isPrefilled = compiled.length > EP3_SPEC_TO_TOOL_PROMPT.length;
+        badge.textContent = isPrefilled
+          ? '⚡ CHẾ ĐỘ HIỆN TẠI: CHẠY 1 LƯỢT TRÊN BẢN FREE (ĐÃ GHÉP ĐẶC TẢ BÀI TOÁN)'
+          : 'CHẾ ĐỘ HIỆN TẠI: PROMPT HỎI NGƯỢC NGUYÊN BẢN (CHƯA ĐIỀN FORM)';
+      }
+    }
+
+    function clearEp3Form() {
+      ['ep3Cols', 'ep3Out', 'ep3Guard'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      refreshEp3PromptView();
+    }
+
+    // Sao chép nhanh cho các khung Tập 03 (dùng chung toast & textarea dự phòng của trang)
+    async function copyToClipboard(text, labelElemId, originalLabelText) {
+      let success = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); success = true; } catch (err) { success = false; }
+      }
+      if (!success) {
+        try {
+          const area = document.getElementById('fallbackCopyTextarea');
+          area.value = text;
+          area.removeAttribute('readonly');
+          area.select();
+          area.setSelectionRange(0, text.length);
+          success = document.execCommand('copy');
+          area.setAttribute('readonly', '');
+          if (window.getSelection) window.getSelection().removeAllRanges();
+        } catch (err) { success = false; }
+      }
+      const labelEl = document.getElementById(labelElemId);
+      if (labelEl) {
+        labelEl.textContent = success ? '✅ Đã sao chép thành công!' : '⚠️ Hãy chạm giữ khung chữ để Copy';
+        setTimeout(function () { labelEl.textContent = originalLabelText; }, 2500);
+      }
+      showToast(success
+        ? '✅ Đã chép 100% câu lệnh! Hãy mở AI và dán vào.'
+        : '⚠️ Trình duyệt chặn chép tự động — bạn chạm giữ vào khung chữ để Copy nhé!');
+    }
+
     // Khởi chạy toàn bộ ứng dụng khi DOM sẵn sàng
     document.addEventListener('DOMContentLoaded', function () {
       syncConfiguredLinks();
@@ -1383,6 +1997,13 @@ Hãy bật Tìm kiếm Web (Web Search) và phân tích ngay cho tôi trọn v�
         stdDisplay.textContent = HYBRID_V6_PROMPT;
       }
       refreshPrefilledPrompt();
+
+      // Tập 03: nạp prompt, quy tắc kiểm chứng nguồn & thanh trượt (mốc 85%)
+      refreshEp3PromptView();
+      const verbatimEl = document.getElementById('verbatimRuleViewer');
+      if (verbatimEl) verbatimEl.textContent = VERBATIM_SEARCH_GUARDRAIL;
+      updateSpectrumUI(85);
+
       syncTabFromHash();
 
       const themeBtn = document.getElementById('themeToggleBtn');
